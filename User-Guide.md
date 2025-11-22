@@ -354,7 +354,7 @@ See **[[Job History]]** for complete documentation.
 
 Use advanced filters:
 
-- **Status** - completed, failed, cancelled, running, queued
+- **Status** - completed, failed, running, queued
 - **Operation Type** - export, import, bulk delete, bulk copy, bulk TTL, bulk tag
 - **Namespace** - filter by specific namespace
 - **Date Range** - Last 24h, Last 7 days, Last 30 days, or custom range

@@ -98,7 +98,7 @@ function useJobProgress(jobId: string) {
       setProgress(data.data);
       
       // Stop polling when complete
-      if (['completed', 'failed', 'cancelled'].includes(data.data.status)) {
+      if (['completed', 'failed'].includes(data.data.status)) {
         clearInterval(interval);
       }
     }, 1000);
@@ -179,7 +179,6 @@ Each poll returns:
 - **running** - Currently processing
 - **completed** - Finished successfully
 - **failed** - Failed with errors
-- **cancelled** - Manually cancelled
 
 ## UI Components
 
@@ -198,9 +197,9 @@ Displays during operation:
 │ Errors: 2                           │
 │ Current: user:500                   │
 │                                     │
-│ ┌────────────┐  ┌─────────────────┐│
-│ │   Cancel   │  │  View History   ││
-│ └────────────┘  └─────────────────┘│
+│                  ┌─────────────────┐│
+│                  │  View History   ││
+│                  └─────────────────┘│
 └─────────────────────────────────────┘
 ```
 
@@ -211,7 +210,7 @@ Displays during operation:
 - **Error count** - Number of failures
 - **Current key** - Key being processed
 - **Percentage** - Numeric completion
-- **Actions** - Cancel or view history
+- **Actions** - View history when complete
 
 ### Progress Bar States
 

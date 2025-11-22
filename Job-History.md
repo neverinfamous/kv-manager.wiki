@@ -63,11 +63,6 @@ Jobs can have the following statuses:
 - Processing stopped due to critical error
 - View event timeline for error details
 
-### Cancelled
-- Job was manually cancelled
-- Partial data may have been processed
-- Audit log tracks cancellation
-
 ## Advanced Filtering
 
 Job History includes powerful filtering capabilities to find specific jobs quickly.
@@ -78,7 +73,6 @@ Filter by job status:
 - **All** (default) - Show all jobs
 - **Completed** - Successfully finished jobs
 - **Failed** - Jobs that failed
-- **Cancelled** - Manually cancelled jobs
 - **Running** - Currently processing
 - **Queued** - Waiting to start
 
@@ -209,7 +203,7 @@ Each job tracks key milestones:
    - Error count
    - Almost done
 
-5. **Completed / Failed / Cancelled** - Final status
+5. **Completed / Failed** - Final status
    - Total processed
    - Final error count
    - Duration

@@ -505,7 +505,6 @@ GET /api/jobs/:jobId
 - `running` - Job is in progress
 - `completed` - Job finished successfully
 - `failed` - Job failed with errors
-- `cancelled` - Job was cancelled
 
 #### Download Export
 
@@ -653,7 +652,6 @@ GET /api/jobs/:jobId/events
 - `progress_75` - 75% complete
 - `completed` - Job completed
 - `failed` - Job failed
-- `cancelled` - Job cancelled
 
 ### Audit Logs
 

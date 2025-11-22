@@ -396,7 +396,7 @@ curl https://your-domain.com/api/jobs/{jobId}
 - Very large operation
 - Database lock
 
-**Solution:** Check Job History for details. If stuck >10 minutes, may need to cancel and retry.
+**Solution:** Check Job History for details. If stuck >10 minutes, operation may have failed silently - check worker logs.
 
 ## Docker Issues
 

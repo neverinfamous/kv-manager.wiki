@@ -368,7 +368,6 @@ Displays:
 - **running** - Currently processing
 - **completed** - Finished successfully
 - **failed** - Operation failed (see errors)
-- **cancelled** - Manually cancelled by user
 
 ### Closing Progress Dialog
 

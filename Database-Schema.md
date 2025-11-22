@@ -159,7 +159,7 @@ CREATE INDEX idx_bulk_jobs_started ON bulk_jobs(started_at);
 - `user_email` - User who started the job
 - `namespace_id` - Target namespace
 - `operation_type` - Type of operation
-- `status` - Current status (queued, running, completed, failed, cancelled)
+- `status` - Current status (queued, running, completed, failed)
 - `total_keys` - Total number of keys to process
 - `processed_keys` - Number of keys processed so far
 - `error_count` - Number of errors encountered
@@ -193,7 +193,6 @@ INSERT INTO bulk_jobs VALUES (
 - `running` - Currently processing
 - `completed` - Finished successfully
 - `failed` - Failed with errors
-- `cancelled` - Manually cancelled
 
 **Operation Types:**
 - `export` - Export namespace
@@ -275,7 +274,6 @@ INSERT INTO job_audit_events VALUES (
 - `progress_75` - 75% complete
 - `completed` - Job finished successfully
 - `failed` - Job failed
-- `cancelled` - Job was cancelled
 
 ### namespace_metadata
 
@@ -518,7 +516,7 @@ WHERE timestamp < datetime('now', '-1 year');
 **Completed jobs older than 90 days:**
 ```sql
 DELETE FROM bulk_jobs
-WHERE status IN ('completed', 'failed', 'cancelled')
+WHERE status IN ('completed', 'failed')
 AND completed_at < datetime('now', '-90 days');
 ```
 
