@@ -110,3 +110,4 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 ## 📄 License
 
 MIT License - see [LICENSE](https://github.com/neverinfamous/kv-manager/blob/main/LICENSE) for details
+
