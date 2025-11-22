@@ -356,47 +356,31 @@ Duration: 20 minutes
 - 1-second latency imperceptible
 - Users can close dialog and check later
 
-## Advantages Over WebSockets
+## Why HTTP Polling?
 
 ### Simplicity
 
-**HTTP polling:**
 - ✅ Standard REST API
 - ✅ No persistent connections
 - ✅ Simple implementation
 - ✅ Easy debugging
-
-**WebSockets:**
-- ❌ Requires WS protocol
-- ❌ Connection management
-- ❌ Reconnection logic
-- ❌ More complex
+- ✅ Works everywhere
 
 ### Reliability
 
-**HTTP polling:**
-- ✅ Works through all proxies
+- ✅ Works through all proxies and firewalls
 - ✅ No connection drops
-- ✅ Automatic retry (browser)
+- ✅ Automatic retry (browser handles it)
 - ✅ No timeout issues
-
-**WebSockets:**
-- ❌ Proxy compatibility issues
-- ❌ Connection drops
-- ❌ Manual reconnection
-- ❌ Timeout handling
+- ✅ Survives page refreshes
 
 ### Scalability
 
-**HTTP polling:**
 - ✅ Stateless (cached by Cloudflare)
 - ✅ No connection limits
 - ✅ Load balanced automatically
-
-**WebSockets:**
-- ❌ Stateful connections
-- ❌ Connection limits per worker
-- ❌ Sticky routing required
+- ✅ Minimal server resources
+- ✅ Works with edge network
 
 ## Best Practices
 
@@ -538,7 +522,6 @@ GET /api/jobs/:jobId/events
 
 ### Planned Features
 
-- **WebSocket option** - For users who prefer it
 - **Push notifications** - Mobile/desktop notifications
 - **Webhook callbacks** - API event notifications
 - **Batch polling** - Check multiple jobs in one request

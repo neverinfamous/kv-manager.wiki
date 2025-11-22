@@ -276,7 +276,7 @@ async function validateAuth(request: Request, env: Env) {
 
 ### HTTP Polling Architecture
 
-Instead of WebSockets, KV Manager uses HTTP polling for simplicity and reliability:
+KV Manager uses HTTP polling for simplicity and reliability:
 
 ```
 ┌─────────┐                    ┌──────────┐
@@ -621,7 +621,6 @@ wrangler tail
 - **Webhooks** - Event notifications
 - **API rate limiting** - Per-user limits
 - **Multi-region D1** - Lower latency globally
-- **Real-time updates** - WebSocket support
 - **Advanced analytics** - Usage dashboards
 
 ### Extension Points
