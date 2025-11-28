@@ -40,6 +40,7 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 - **[[Troubleshooting]]** - Common issues and solutions
 - **[[Security Best Practices]]** - Hardening your deployment
 - **[[Contributing]]** - How to contribute to the project
+- **[[Changelog]]** - Release notes and version history
 
 ## 🚀 Quick Start
 
