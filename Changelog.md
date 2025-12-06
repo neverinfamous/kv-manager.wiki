@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2025-12-06
+
+### Changed
+- **Dependency Updates**: Updated all npm dependencies to latest versions
+  - Wrangler: 4.50.0 → 4.53.0
+  - @cloudflare/workers-types: 4.20251128.0 → 4.20251205.0
+  - @eslint/js: 9.13.0 → 9.39.1
+  - eslint: 9.36.0 → 9.39.1
+  - esbuild: 0.25.10 → 0.27.1
+  - eslint-plugin-react-refresh: 0.4.14 → 0.4.24
+  - globals: 16.4.0 → 16.5.0
+  - jose: 6.1.2 → 6.1.3
+  - lucide-react: 0.555.0 → 0.556.0
+  - react-day-picker: 9.11.3 → 9.12.0
+  - typescript-eslint: 8.47.0 → 8.48.1
+  - @radix-ui/react-label: 2.1.7 → 2.1.8
+  - Tailwind CSS maintained at 3.4.18 (latest stable v3)
+
 ### Added
 - **Centralized Error Logging System** - Full integration of structured error logging across all worker modules
   - Converted 100+ ad-hoc `console.log/error/warn` statements to use centralized error logger
