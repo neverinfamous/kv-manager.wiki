@@ -7,6 +7,89 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Centralized Error Logging System** - Full integration of structured error logging across all worker modules
+  - Converted 100+ ad-hoc `console.log/error/warn` statements to use centralized error logger
+  - All logging now includes structured context: module, operation, namespaceId, keyName, userId, metadata
+  - Critical errors (job failures, API errors) automatically trigger webhook notifications
+  - Consistent log format: `[LEVEL] [module] [CODE] message (context)`
+  - Module-prefixed error codes for easy identification (e.g., `KEY_CREATE_FAILED`, `IMPORT_FAILED`)
+  - Automatic stack trace capture for debugging
+  - Files converted: BulkOperationDO, ImportExportDO, index.ts, all routes (admin, audit, backup, import-export, keys, metadata, namespaces, r2-backup, search, webhooks), utilities (auth, helpers, webhooks)
+
+### Changed
+- **Maximum TypeScript Strictness** - All strict type-checking options enabled
+  - All `strict` family options explicitly enabled
+  - `exactOptionalPropertyTypes: true` - precise optional property handling
+  - `noUncheckedIndexedAccess: true` - returns `T | undefined` for indexed access
+  - `noPropertyAccessFromIndexSignature: true` - requires bracket notation
+  - `noImplicitOverride: true` - requires explicit override keyword
+  - `noImplicitReturns: true` - all code paths must return
+  - `noFallthroughCasesInSwitch: true` - prevent switch fallthrough
+  - `allowUnusedLabels: false`, `allowUnreachableCode: false`
+  - `useUnknownInCatchVariables: true` - catch variables are `unknown`
+  - `forceConsistentCasingInFileNames: true`
+  - `verbatimModuleSyntax: true` (worker)
+- **Maximum ESLint Strictness** - Using `strictTypeChecked` + `stylisticTypeChecked` rulesets
+  - `@typescript-eslint/explicit-function-return-type` - Require explicit return types
+  - `@typescript-eslint/strict-boolean-expressions` - Enforce strict boolean expressions
+  - `@typescript-eslint/prefer-nullish-coalescing` - Enforce `??` over `||`
+  - `@typescript-eslint/prefer-optional-chain` - Enforce `?.` syntax
+  - `@typescript-eslint/prefer-regexp-exec` - Prefer `RegExp.exec()` for performance
+  - `@typescript-eslint/consistent-type-imports` - Enforce `type` imports
+  - `@typescript-eslint/consistent-type-exports` - Enforce `type` exports
+  - `@typescript-eslint/consistent-type-definitions` - Enforce `interface` over `type`
+  - `@typescript-eslint/no-unsafe-*` rules - All enabled for strict `any` handling
+  - `@typescript-eslint/array-type` - Enforce `T[]` over `Array<T>`
+- **Code Quality Improvements**
+  - Fixed all resulting TypeScript errors across frontend and worker code
+  - Converted all `String.match()` to `RegExp.exec()` for performance
+  - Converted all `Array<T>` to `T[]` for consistency
+  - Replaced all `||` with `??` for nullish coalescing
+  - Converted all validation checks to optional chaining
+  - Fixed index signature property access to use bracket notation (frontend and worker)
+  - Converted inline `type` aliases to `interface` declarations
+  - Fixed `exactOptionalPropertyTypes` violations using conditional spreads
+
+### Fixed
+- **Export Job Polling Rate Limits**: Fixed 429 "Too Many Requests" errors during namespace export
+  - Increased base polling interval from 2s to 3s
+  - Increased rate limit backoff from 3s to 5s (up to 15s max)
+  - Added 500ms initial delay before first poll to let jobs initialize
+  - Added `isPollingRef` guard to prevent multiple polling instances
+  - Separate cleanup for initial timer and polling interval
+  - Stored `onComplete`/`onError` callbacks in refs to prevent effect re-runs
+  - Only reset completed state when jobId actually changes (not on every render)
+  - Export, import, R2 backup, and R2 restore now poll correctly without repeated 429 errors
+
+- **Error Logging Prefixes**: Added missing module prefixes to error logger
+  - Added `worker` → `WRK_` prefix
+  - Added `export` → `EXP_` prefix  
+  - Added `import` → `IMP_` prefix
+  - Added `jobs` → `JOB_` prefix
+  - Added `job_audit` → `JOB_` prefix
+  - All modules now show proper prefixes instead of fallback `ERR_`
+
+- **Deprecated API Usage**: Replaced all deprecated APIs with modern equivalents
+  - Replaced `String.prototype.substr()` with `String.prototype.slice()` across all worker routes
+  - Replaced `React.ElementRef` with `React.ComponentRef` in UI components
+  - Replaced `MediaQueryList.addListener/removeListener` with `addEventListener/removeEventListener` in ThemeContext
+
+- **Type Safety Improvements**: Comprehensive type safety fixes across all worker routes
+  - Added explicit type assertions for `JSON.parse()` results to eliminate `any` type propagation
+  - Added proper type guards for `request.json()` return values
+  - Fixed unsafe member access on `unknown` and `error` typed values
+  - Added explicit `string | undefined` handling for regex match results
+  - Fixed template literal expressions to only accept string types via explicit `String()` conversions
+  - Removed unnecessary conditional checks flagged by strict linting
+  - Fixed property access on index signatures to use bracket notation
+
+- **exactOptionalPropertyTypes Compliance**: Fixed all optional property type mismatches
+  - Updated object literals to explicitly handle `undefined` for optional properties
+  - Fixed `KVKeyInfo` objects to not assign `undefined` to optional `expiration` property
+  - Fixed audit log entries to properly type `namespace_id` and `key_name` parameters
+  - Fixed webhook test results to properly handle optional `statusCode` and `error` properties
+
 ### Removed
 - **WebSocket Support**: Removed unused WebSocket infrastructure
   - Removed WebSocket upgrade endpoint from worker
@@ -26,6 +109,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Rationale: Feature never worked after migration to HTTP polling, and jobs complete too quickly to make cancellation practical
 
 ### Added
+- **Webhook Management UI**: Full frontend interface for webhook configuration
+  - New "Webhooks" tab in main navigation
+  - Visual webhook list with status badges (enabled/disabled)
+  - Create/Edit/Delete webhook dialogs
+  - Event selector with all 13 KV-specific event types
+  - Test webhook button with success/failure feedback
+  - Toggle enabled/disabled state inline
+  - HMAC signature indicator (Shield icon)
+  - URL preview in webhook cards
+  - Responsive design matching app aesthetic
+  - New components: `WebhookManager.tsx`, `webhookApi.ts`, `types/webhook.ts`
+
+- **Webhook Notifications**: Event-driven HTTP notifications for key operations
+  - Configure webhooks via API endpoints
+  - Supported events: key_create, key_update, key_delete, bulk operations, backup/restore, job_failed
+  - Optional HMAC-SHA256 signatures for payload verification
+  - Test webhooks to verify endpoint connectivity
+  - Fire-and-forget dispatch (non-blocking)
+  - New API endpoints: GET/POST/PUT/DELETE `/api/webhooks`, POST `/api/webhooks/:id/test`
+  - Database schema with `webhooks` table
+  - Migration file: `add_webhooks.sql`
+
+- **Centralized Error Logging**: Structured error logging system for all worker routes
+  - Module-prefixed error codes (e.g., `KEY_CREATE_FAILED`, `BLK_DELETE_FAILED`, `BKP_RESTORE_FAILED`)
+  - Severity levels: error, warning, info
+  - Automatic webhook triggering for job failures
+  - Consistent log format across all modules: `[LEVEL] [module] [CODE] message (context)`
+  - Stack trace capture for debugging
+  - New utilities: `worker/utils/error-logger.ts`, `worker/utils/webhooks.ts`
+
+### Changed
+- **Documentation Consolidation**: Migration instructions integrated into main README
+  - Removed separate `MIGRATION_GUIDE.md` - essential info now in README
+  - Generic database names in examples (users choose their own)
+  - Clearer distinction between new installs and upgrades
+  - Migration script (`apply_all_migrations.sql`) now includes all migrations including webhooks
+
 - **Batch R2 Backup & Restore**: Multi-namespace backup and restore operations to/from R2
   - **Batch Backup Selected to R2**: Back up multiple selected namespaces to R2 in a single operation
   - **Batch Restore Selected from R2**: Restore multiple namespaces from R2 backups simultaneously

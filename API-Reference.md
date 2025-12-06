@@ -768,7 +768,156 @@ GET /api/backup/:namespaceId/:keyName/check
 
 ## Webhooks
 
-Currently not supported. Use job polling for progress updates.
+KV Manager supports webhook notifications for key events and bulk operations.
+
+### List Webhooks
+
+```http
+GET /api/webhooks
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "webhooks": [
+      {
+        "id": "whk_abc123",
+        "name": "Slack Notifications",
+        "url": "https://hooks.slack.com/services/...",
+        "events": "[\"job_failed\",\"backup_complete\"]",
+        "enabled": 1,
+        "created_at": "2025-12-01T10:00:00Z",
+        "updated_at": "2025-12-01T10:00:00Z"
+      }
+    ]
+  }
+}
+```
+
+### Create Webhook
+
+```http
+POST /api/webhooks
+```
+
+**Body:**
+```json
+{
+  "name": "My Webhook",
+  "url": "https://example.com/webhook",
+  "secret": "optional-hmac-secret",
+  "events": ["key_create", "key_delete", "job_failed"],
+  "enabled": true
+}
+```
+
+### Update Webhook
+
+```http
+PUT /api/webhooks/:id
+```
+
+**Body:**
+```json
+{
+  "name": "Updated Name",
+  "enabled": false
+}
+```
+
+### Delete Webhook
+
+```http
+DELETE /api/webhooks/:id
+```
+
+### Test Webhook
+
+```http
+POST /api/webhooks/:id/test
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "success": true,
+    "statusCode": 200,
+    "statusText": "OK"
+  }
+}
+```
+
+### Supported Events
+
+| Event | Trigger |
+|-------|---------|
+| `key_create` | Key created |
+| `key_update` | Key updated |
+| `key_delete` | Key deleted |
+| `bulk_delete_complete` | Bulk delete finished |
+| `bulk_copy_complete` | Bulk copy finished |
+| `bulk_ttl_complete` | Bulk TTL update finished |
+| `bulk_tag_complete` | Bulk tag operation finished |
+| `import_complete` | Import finished |
+| `export_complete` | Export finished |
+| `backup_complete` | R2 backup finished |
+| `restore_complete` | R2 restore finished |
+| `job_failed` | Any job failed |
+| `batch_complete` | Batch operation finished |
+
+### Webhook Payload
+
+```json
+{
+  "event": "key_create",
+  "timestamp": "2025-12-01T10:00:00.000Z",
+  "data": {
+    "namespace_id": "abc123",
+    "key_name": "my-key",
+    "user_email": "user@example.com"
+  }
+}
+```
+
+### HMAC Signature
+
+When a secret is configured, webhooks include an `X-Webhook-Signature` header:
+
+```
+X-Webhook-Signature: sha256=<hex-encoded-hmac>
+```
+
+## Centralized Error Logging
+
+KV Manager uses a centralized error logging system with consistent format:
+
+```
+[LEVEL] [module] [CODE] message (context)
+```
+
+**Example:**
+```
+[ERROR] [keys] [KEY_CREATE_FAILED] Failed to create key (ns: abc123) (key: my-key)
+```
+
+### Error Code Prefixes
+
+| Module | Prefix |
+|--------|--------|
+| namespaces | `NS` |
+| keys | `KEY` |
+| metadata | `META` |
+| search | `SRC` |
+| audit | `AUD` |
+| backup | `BKP` |
+| import_export | `IO` |
+| bulk | `BLK` |
+| webhooks | `WHK` |
+| r2_backup | `R2` |
 
 ## Next Steps
 

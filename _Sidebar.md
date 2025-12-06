@@ -17,6 +17,7 @@
 - [[R2 Backup and Restore]]
 - [[Job History]]
 - [[Audit Logging]]
+- [[Webhooks]]
 
 **Technical**
 - [[Architecture]]
