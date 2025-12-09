@@ -7,6 +7,126 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Rename Key Feature**: Rename individual keys while preserving value, metadata, and tags
+  - New Pencil icon button in keys list for quick access to rename
+  - Rename dialog with current/new name fields and keyboard support (Enter to submit)
+  - Backend atomic rename operation (copy value/metadata to new key, then delete old key)
+  - Full audit logging for rename operations with old/new name details
+  - D1 metadata (tags, custom_metadata) automatically migrated to new key name
+  - Proper accessibility: aria-labels on buttons, labeled form inputs
+- **Enhanced JSON Metadata Editors**: Improved JSON input experience in Create/Edit Key dialogs
+  - New reusable `JsonEditor` component with live validation and formatting
+  - Real-time "✓ Valid JSON" / "✗ Invalid JSON" status indicator with debounced validation (300ms)
+  - Auto-completion for braces `{}`, brackets `[]`, and quotes `""`
+  - Smart backspace to delete matched pairs together
+  - "Format" button to pretty-print JSON with 2-space indentation
+  - Save buttons disabled when JSON is invalid (prevents saving malformed metadata)
+  - Full ARIA accessibility: `aria-describedby`, `aria-invalid`, `aria-live="polite"` for status announcements
+  - Applied to: Create Key metadata field, Edit Key KV Native Metadata, MetadataEditor Custom Metadata
+- **UI Improvements**
+  - Added namespace filter bar to filter namespaces by name on the main page
+  - Namespace cards now display estimated key count (fetched via batched parallel API calls)
+  - Added tooltips to key action buttons: "Rename Key" and "Delete Key" on hover
+  - Namespace cards now show "ID:" prefix before namespace ID for clarity
+  - Namespace ID is now clickable to copy to clipboard
+  - Added Cloudflare KV dashboard link icon in header (next to theme toggle)
+  - **Namespace View Toggle**: Grid/List view option for Namespaces page
+    - New toggle button in filter bar to switch between Grid (cards) and List (table) views
+    - List view is the default for better performance with many namespaces
+    - User preference persisted in localStorage across sessions
+    - Full keyboard accessibility using ARIA radiogroup pattern
+    - All action icons displayed inline with hover tooltips (Browse, Export, Import, Backup R2, Restore R2, Sync, Rename, Delete)
+  - Fixed accessibility: added `htmlFor`/`id` to Label/Select pairs in Export, Backup, and Restore dialogs
+- **Audit Log Enhancements**: View namespace deletion and other cross-namespace events
+  - New "All Namespaces" option (now the default) to view audit entries across all namespaces
+  - Essential for viewing deleted namespace events which were previously inaccessible
+  - Added missing operation types to filter: Create/Rename/Delete Namespace, Rename Key, R2 Backup/Restore
+  - Shows namespace title/ID in log entries when viewing "All Namespaces"
+  - New backend endpoint: `GET /api/audit/all`
+- **KV Metrics Dashboard**: View Cloudflare KV analytics and performance data
+  - New "Metrics" tab positioned between Search and Job History
+  - Real-time metrics from Cloudflare's GraphQL Analytics API
+  - Summary cards showing total operations, reads, writes, and data points
+  - Operations breakdown with visual progress bars by type (read/write/delete/list)
+  - Average latency table with P50, P90, P99 percentiles by operation type
+  - Namespace selector to view metrics for specific namespace or all namespaces
+  - Date range presets: Last 7/14/30/90 days
+  - Refresh button to bypass cache and fetch latest metrics
+  - 2-minute cache TTL with exponential backoff for rate limiting
+  - Backend GraphQL proxy: `GET /api/metrics` and `GET /api/metrics/:namespaceId`
+  - Full accessibility with ARIA labels and keyboard navigation
+
+### Changed
+- **Build Optimization**: Significant reduction in bundle size and improved caching
+  - Replaced 2MB Vite placeholder favicon with inline SVG data URI (~200 bytes)
+  - Configured Vite manual chunks to split vendor libraries:
+    - `vendor-react`: React core (11 KB gzip)
+    - `vendor-radix`: Radix UI primitives (33 KB gzip)
+    - `vendor-date`: date-fns and react-day-picker (19 KB gzip)
+    - `vendor-icons`: lucide-react icons (3.5 KB gzip)
+    - `vendor-utils`: class-variance-authority, jszip, jose (0.5 KB gzip)
+  - Implemented lazy loading for route-level components with React.lazy and Suspense:
+    - SearchKeys, AuditLog, JobHistory, KVMetrics now load on-demand
+    - Added loading spinner fallback during chunk loading
+  - Main bundle reduced from 518 KB → 298 KB (-42%)
+  - Eliminated "chunks larger than 500 KB" build warning
+  - Better caching: vendor chunks rarely change, enabling browser cache reuse
+
+### Fixed
+- **Edit Key Dialog TTL Not Loading**: Fixed TTL field not showing existing expiration when reopening Edit Key dialog
+  - Backend GET key endpoint now fetches expiration from Cloudflare KV keys list endpoint
+  - Frontend now calculates remaining TTL from expiration timestamp and displays it
+  - Expiration is returned as Unix timestamp in API response
+- **KV Native Metadata Not Persisting**: Fixed KV native metadata being ignored when saving keys
+  - Backend now uses the Cloudflare KV bulk write API to properly save value with metadata
+  - The bulk write API reliably handles metadata in Workers environment (single-key FormData approach was unreliable)
+  - Metadata is now properly stored in Cloudflare KV and retrieved on subsequent loads
+- **Edit Key Dialog UX Improvements**: Improved feedback and styling in the Metadata & Tags tab
+  - Added "Metadata saved" success confirmation with checkmark icon after saving D1 metadata
+  - Success message auto-hides after 3 seconds
+  - Disabled browser autocomplete on tag input to prevent dark mode styling issues with native dropdown
+- **Edit Key Dialog Value Not Refreshing**: Fixed issue where edited values weren't showing after reopening dialog
+  - Added cache-busting parameter to getKey API calls to ensure fresh data
+  - Added timestamp-based key prop to force dialog remount on each open
+  - Ensures dialog always loads latest data from server after edits
+- **Orphaned D1 Metadata on Key Delete**: Fixed tags and custom metadata persisting after key deletion
+  - Single key delete now also removes associated D1 metadata (tags, custom_metadata)
+  - Bulk delete operation now cleans up D1 metadata entries for all deleted keys
+  - Prevents old metadata from appearing when recreating a key with the same name
+- **Create New Key TTL Validation**: Fixed Create button being clickable when TTL < 60
+  - Added inline error message when TTL is between 1-59 seconds
+  - Create button is now disabled when TTL is invalid
+  - Prevents users from accidentally creating keys with very short TTLs
+- **Edit Key Dialog TTL Display**: Fixed confusing TTL behavior showing decreasing values
+  - TTL field is no longer pre-populated with remaining time (which decreased on each reload)
+  - Now shows "Current expiration" date/time if key has an expiration set
+  - Users can enter a new TTL to update the expiration
+  - Added inline validation error for TTL < 60 seconds
+  - Save Changes button disabled when TTL is invalid
+- **Search Not Finding Tags**: Fixed search to find keys by both name and tags
+  - Main search field now searches both key names AND tags
+  - Updated UI labels to reflect combined search functionality
+  - Separate "Filter by Specific Tags" field remains for explicit tag filtering
+- **Added typecheck to eslint with strictest settings.**
+- **Error Logging Compliance**: Converted remaining 17 `console.log` statements in `ImportExportDO.ts` to use centralized error logger
+  - All R2 backup/restore progress logs now use `logInfo()` with structured context
+  - Includes module (`import_export`), operation, namespaceId, and relevant metadata
+  - Log format: `[INFO] [import_export] [IO_R2_BACKUP] message (context)`
+  - Operations covered: `r2_backup`, `r2_restore`, `batch_r2_backup`, `batch_r2_restore`
+- **TypeScript Strict Mode Compliance**: Resolved all 108 TypeScript errors introduced by strict type-checking
+  - Fixed webhook type system with separate `WebhookDB` and `Webhook` interfaces for database vs API representation
+  - Corrected database storage types: `events` stored as JSON string, `enabled` as number (0/1)
+  - Fixed undefined handling for regex match results across all route handlers
+  - Added null checks for array access in `BulkOperationDO.ts` to prevent undefined errors
+  - Fixed index signature access violations by using bracket notation throughout worker code
+  - Removed 11 unused `@ts-expect-error` directives that were no longer needed
+  - Fixed `exactOptionalPropertyTypes` violations using conditional property inclusion
+  - Fixed `useEffect` return type in `ThemeContext.tsx` to always return cleanup function or undefined
+  - Removed unused `state` properties from Durable Object classes (`BulkOperationDO`, `ImportExportDO`)
+  - Fixed ESLint array-type rule by changing `Array<T>` to `T[]` syntax
+  - Files affected: `webhooks.ts`, `keys.ts`, `namespaces.ts`, `import-export.ts`, `r2-backup.ts`, `search.ts`, `BulkOperationDO.ts`, `ImportExportDO.ts`, `ThemeContext.tsx`, `App.tsx`
+
 ## [1.0.1] - 2025-12-06
 
 ### Changed

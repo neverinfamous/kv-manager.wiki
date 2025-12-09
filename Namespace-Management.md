@@ -8,12 +8,26 @@ Namespaces are the top-level containers for your KV data. Each namespace can hol
 
 ## Viewing Namespaces
 
-The home page displays all your KV namespaces as cards with:
+The home page displays all your KV namespaces. You can switch between two view modes using the **Grid/List toggle** in the filter bar:
+
+### List View (Default)
+
+A compact table view optimized for performance when you have many namespaces:
+- **Namespace name** - Click to browse keys
+- **Namespace ID** - Click to copy to clipboard
+- **Est. Keys** - Estimated key count in the namespace
+- **Actions** - Inline icon buttons with hover tooltips: Browse, Export, Import, Backup to R2, Restore from R2, Sync Search, Rename, Delete
+
+### Grid View
+
+Card-based layout with full action buttons:
 - **Namespace name** - The title you assigned
-- **Namespace ID** - Cloudflare's unique identifier
+- **Namespace ID** - Cloudflare's unique identifier (click to copy)
 - **Key count** - Total number of keys (approximate)
 - **Last accessed** - When the namespace was last viewed or modified
-- **Action buttons** - Quick access to common operations
+- **Action buttons** - Quick access to all operations (Browse, Export, Import, Backup, Restore, Sync, Rename, Delete)
+
+> **Tip:** Your view preference is automatically saved and persists across browser sessions.
 
 ## Creating a Namespace
 

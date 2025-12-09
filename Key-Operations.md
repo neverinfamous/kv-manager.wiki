@@ -87,10 +87,29 @@ Keys are displayed with cursor-based pagination (100 keys per page).
 - ✅ KV native metadata
 - ✅ D1 custom metadata
 - ✅ Tags
-- ❌ Key name (must delete and recreate)
+- ✅ Key name (via Rename feature)
 
 **Backup:**
 Previous version is automatically backed up before save (single version).
+
+## Renaming a Key
+
+Rename keys while preserving all associated data.
+
+**Steps:**
+1. Browse to a namespace
+2. Click the **Pencil icon** next to the key you want to rename
+3. Enter the new key name in the dialog
+4. Click **Rename**
+
+**What happens during rename:**
+- Value is copied to new key name
+- KV native metadata is preserved
+- D1 custom metadata and tags are migrated
+- Original key is deleted
+- Audit log entry is created
+
+**Note:** If a key with the new name already exists, it will be overwritten.
 
 ## Deleting a Key
 

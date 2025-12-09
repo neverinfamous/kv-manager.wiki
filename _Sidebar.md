@@ -16,6 +16,7 @@
 - [[Import and Export]]
 - [[R2 Backup and Restore]]
 - [[Job History]]
+- [[Metrics]]
 - [[Audit Logging]]
 - [[Webhooks]]
 
