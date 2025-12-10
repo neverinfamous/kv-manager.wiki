@@ -32,9 +32,9 @@ KV Manager is built as a full-stack application deployed on Cloudflare's edge ne
 
 ### Technology Stack
 
-- **React 19.2.0** - UI framework
+- **React 19.2.1** - UI framework
 - **TypeScript 5.9.3** - Type safety
-- **Vite 7.2.2** - Build tool and dev server
+- **Vite 7.2.7** - Build tool and dev server
 - **Tailwind CSS 3.4.18** - Utility-first styling
 - **shadcn/ui** - Component library
 - **TanStack Query** - Data fetching and caching

@@ -462,7 +462,7 @@ Several columns store JSON data:
 
 ### Current Version
 
-Schema version: `v1.0.0`
+Schema version: `v2.0.0`
 
 ### Migrations
 

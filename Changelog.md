@@ -5,9 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2025-12-09
 
 ### Added
+- **Automated Database Migrations**: In-app database upgrade system with visual banner
+  - Yellow upgrade banner appears when schema migrations are pending
+  - One-click "Upgrade Now" button to apply all pending migrations
+  - Automatic legacy installation detection for existing deployments
+  - Green success banner after successful upgrade (auto-hides after 5 seconds)
+  - Schema version tracking via `schema_version` table
+  - Three initial migrations: initial_schema, job_audit_events, webhooks
+  - New API endpoints: `GET /api/migrations/status`, `POST /api/migrations/apply`, `POST /api/migrations/mark-legacy`
+  - Full WCAG accessibility compliance with ARIA labels and keyboard navigation
 - **Rename Key Feature**: Rename individual keys while preserving value, metadata, and tags
   - New Pencil icon button in keys list for quick access to rename
   - Rename dialog with current/new name fields and keyboard support (Enter to submit)
@@ -126,8 +135,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Removed unused `state` properties from Durable Object classes (`BulkOperationDO`, `ImportExportDO`)
   - Fixed ESLint array-type rule by changing `Array<T>` to `T[]` syntax
   - Files affected: `webhooks.ts`, `keys.ts`, `namespaces.ts`, `import-export.ts`, `r2-backup.ts`, `search.ts`, `BulkOperationDO.ts`, `ImportExportDO.ts`, `ThemeContext.tsx`, `App.tsx`
-
-## [1.0.1] - 2025-12-06
 
 ### Changed
 - **Dependency Updates**: Updated all npm dependencies to latest versions

@@ -6,7 +6,7 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 
 - **[Try the Live Demo](https://kv.adamic.tech/)** - See KV Manager in action
 - **[GitHub Repository](https://github.com/neverinfamous/kv-manager)**
-- **[v1.0.0 Release Article](https://adamic.tech/articles/2025-11-05-kv-manager-v1-0-0)**
+- **[v1.0.0 Release Article](https://adamic.tech/articles/kv-manager)**
 
 ## 📖 Documentation
 
@@ -100,8 +100,8 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 
 ## 📝 Version
 
-**Current Version:** v1.0.0  
-**Last Updated:** November 21, 2025
+**Current Version:** v2.0.0  
+**Last Updated:** December 9, 2025
 
 ## 🤝 Support
 
