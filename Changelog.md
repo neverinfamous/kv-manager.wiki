@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- **Stack Trace Exposure Prevention**: Fixed CodeQL security alerts by preventing internal error details from being exposed to users
+  - Replaced exposed error messages in `worker/routes/colors.ts` (2 instances) with generic user-facing messages
+  - Replaced exposed error message in `worker/routes/import-export.ts` (1 instance) with generic user-facing message
+  - Error details are still logged server-side for debugging via centralized error logger
+  - Prevents attackers from using stack traces to understand application structure and internal components
+
 ## [2.1.0] - 2025-12-11
 
 ### Added
