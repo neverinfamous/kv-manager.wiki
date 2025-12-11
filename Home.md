@@ -100,8 +100,8 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 
 ## 📝 Version
 
-**Current Version:** v2.0.0  
-**Last Updated:** December 9, 2025
+**Current Version:** v2.1.0  
+**Last Updated:** December 11, 2025
 
 ## 🤝 Support
 

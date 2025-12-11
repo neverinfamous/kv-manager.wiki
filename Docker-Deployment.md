@@ -187,7 +187,7 @@ version: '3.8'
 
 services:
   kv-manager:
-    image: writenotenow/kv-manager:2.0.0  # Pin version
+    image: writenotenow/kv-manager:2.1.0  # Pin version
     container_name: kv-manager
     ports:
       - "8787:8787"
@@ -285,7 +285,7 @@ spec:
     spec:
       containers:
       - name: kv-manager
-        image: writenotenow/kv-manager:2.0.0
+        image: writenotenow/kv-manager:2.1.0
         ports:
         - containerPort: 8787
         env:
@@ -396,7 +396,7 @@ The container includes a health endpoint at `/health`:
 ```json
 {
   "status": "ok",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "uptime": 12345,
   "timestamp": "2025-11-22T12:00:00.000Z"
 }
@@ -558,7 +558,7 @@ docker-compose up -d
 | Tag | Description |
 |-----|-------------|
 | `latest` | Latest stable release |
-| `v2.0.0` | Specific version (recommended for production) |
+| `v2.1.0` | Specific version (recommended for production) |
 | `sha-XXXXXX` | Commit SHA for reproducible builds |
 
 ## Next Steps

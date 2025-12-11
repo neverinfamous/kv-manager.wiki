@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [2.1.0] - 2025-12-11
+
+### Added
+- **Namespace Color Tags**: Visual color organization for namespaces in Grid and List views
+  - 27-color palette organized in rows by hue (reds, oranges, yellows, greens, blues, purples, neutrals)
+  - Color picker dropdown with fixed positioning to prevent clipping in table/grid layouts
+  - Color indicator dot displayed next to namespace icon
+  - Bottom border stripe on Grid view cards showing selected color
+  - Optimistic UI updates with rollback on API failure
+  - New API endpoints: `GET /api/namespaces/colors`, `PUT /api/namespaces/:id/color`
+  - Database migration version 4 adds `namespace_colors` table
+  - Full WCAG accessibility: aria-labels, keyboard navigation, focus indicators
+- **Key Color Tags**: Visual color organization for individual keys in the Keys list
+  - Same 27-color palette as namespace colors
+  - Color picker at start of each key row for quick access
+  - Optimistic UI updates with rollback on API failure
+  - New API endpoints: `GET /api/keys/:namespaceId/colors`, `PUT /api/keys/:namespaceId/:keyName/color`
+  - Database migration version 5 adds `key_colors` table
+- **Create Key Metadata Fields**: Enhanced Create Key dialog with full metadata support
+
+  - KV Native Metadata (JSON) field with live validation and formatting via `JsonEditor`
+  - Tags section with inline add/remove functionality (keyboard support: Enter to add)
+  - Custom Metadata (JSON) field for D1-backed searchable metadata
+  - Tags and custom metadata saved to D1 on key creation for enhanced search
+  - Full WCAG accessibility: labeled inputs, aria-labels on remove buttons
+
+### Fixed
+- **Bulk TTL Update UI Refresh**: Fixed Expiration column not updating after bulk TTL update
+  - Added `skipCache` parameter to `loadKeys()` function
+  - After bulk operations complete, keys list now fetches fresh data bypassing API cache
+  - Expiration timestamps now update immediately without requiring page refresh
+
 ## [2.0.0] - 2025-12-09
 
 ### Added
