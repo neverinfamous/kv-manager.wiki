@@ -15,11 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Prevents attackers from using stack traces to understand application structure and internal components
 
 ### Changed
+- **TailwindCSS v4 Upgrade**: Major upgrade from TailwindCSS 3.4.19 to 4.1.17
+  - Migrated from `tailwindcss` PostCSS plugin to new `@tailwindcss/postcss` package
+  - Replaced `@tailwind` directives with `@import "tailwindcss"` syntax
+  - Added `@theme` directive for CSS variable-based color registration (shadcn/ui compatibility)
+  - Removed `autoprefixer` dependency (now bundled in TailwindCSS v4)
+  - Updated `postcss.config.js` to use new plugin structure
 - **Dependency Updates**: Updated npm dependencies to latest versions
-  - `autoprefixer`: 10.4.22 → 10.4.23
   - `eslint`: 9.39.1 → 9.39.2
   - `@eslint/js`: 9.39.1 → 9.39.2
-  - `tailwindcss`: 3.4.18 → 3.4.19
   - `@types/node`: 24.10.1 → 25.0.2
   - `typescript-eslint`: 8.48.1 → 8.49.0
   - `wrangler`: 4.53.0 → 4.55.0
