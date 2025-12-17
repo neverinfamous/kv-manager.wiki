@@ -14,6 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Error details are still logged server-side for debugging via centralized error logger
   - Prevents attackers from using stack traces to understand application structure and internal components
 
+### Changed
+- **Dependency Updates**: Updated npm dependencies to latest versions
+  - `autoprefixer`: 10.4.22 → 10.4.23
+  - `eslint`: 9.39.1 → 9.39.2
+  - `@eslint/js`: 9.39.1 → 9.39.2
+  - `tailwindcss`: 3.4.18 → 3.4.19
+  - `@types/node`: 24.10.1 → 25.0.2
+  - `typescript-eslint`: 8.48.1 → 8.49.0
+  - `wrangler`: 4.53.0 → 4.55.0
+  - `vite`: 7.2.7 → 7.3.0
+  - `react`: 19.2.1 → 19.2.3
+  - `react-dom`: 19.2.1 → 19.2.3
+
 ## [2.1.0] - 2025-12-11
 
 ### Added
