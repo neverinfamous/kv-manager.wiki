@@ -1,105 +1,163 @@
 # Metrics
 
-The Metrics tab provides analytics and performance insights for your Cloudflare KV namespaces, powered by Cloudflare's GraphQL Analytics API.
+The Metrics Dashboard provides analytics and performance insights for your Cloudflare KV namespaces, powered by Cloudflare's GraphQL Analytics API. It features a tabbed interface with **Operations** and **Storage** views.
 
 ## Accessing Metrics
 
 Click the **Metrics** tab in the main navigation (between Search and Job History) to view the metrics dashboard.
 
-## Features
+## Tabbed Interface
 
-### Namespace Filter
-Select a specific namespace or choose "All Namespaces" to view aggregate metrics across your account.
+### Operations Tab
 
-### Date Range
-Choose from preset date ranges:
-- **Last 7 days** (default)
-- **Last 14 days**
-- **Last 30 days**
-- **Last 90 days**
+View operational metrics including read/write counts and latency:
 
-### Summary Cards
-View key metrics at a glance:
+**Summary Cards:**
 - **Total Operations**: Combined count of all KV operations
 - **Reads**: Total read operations with percentage
 - **Writes**: Total write operations with percentage
-- **Data Points**: Number of metric records collected
+- **Namespaces**: Count of namespaces with activity
 
-### Operations Breakdown
-Visual progress bars show the distribution of operations by type:
-- Read
-- Write
-- Delete
-- List
+**Operations Breakdown:**
+Visual progress bars showing distribution by type:
+- Read (blue)
+- Write (green)
+- Delete (red)
+- List (purple)
 
-### Latency Statistics
-Table displaying average latency percentiles by operation type:
-- **P50**: Median latency (50th percentile)
-- **P90**: 90th percentile latency
-- **P99**: 99th percentile latency
+**Average Latency:**
+Aggregated latency percentiles across all operations:
+- **P50**: Median latency
+- **P90**: 90th percentile
+- **P99**: 99th percentile
+
+### Storage Tab
+
+View storage metrics per namespace:
+
+**Summary Cards:**
+- **Total Keys**: Aggregate key count across all namespaces (with trend indicator)
+- **Total Storage**: Combined storage size in human-readable format (with trend indicator)
+- **Data Points**: Number of storage records collected
+
+**Storage by Namespace:**
+Sortable table showing per-namespace breakdown:
+- Namespace name
+- Key count
+- Storage size
+- Click rows to expand and view namespace ID and operation counts
+
+**Trend Indicators:**
+Green/red arrows show storage growth or decline over the selected time period.
+
+## Filters
+
+### Namespace Filter
+Select a specific namespace or choose "All Namespaces" for account-wide metrics.
+
+### Time Range
+- **Last 24 hours**
+- **Last 7 days** (default)
+- **Last 30 days**
+
+> **Note:** Cloudflare's GraphQL Analytics API retains KV metrics for up to 31 days.
 
 ## Caching & Refresh
 
 - Metrics data is cached for **2 minutes** to reduce API calls
-- Click the **Refresh** button to bypass the cache and fetch the latest data
+- Click **Refresh** to bypass cache and fetch the latest data
 - Automatic exponential backoff handles rate limiting gracefully
 
 ## API Reference
 
 ### GET /api/metrics
-Fetch account-wide KV metrics.
+
+Fetch KV metrics for all namespaces or a specific namespace.
 
 **Query Parameters:**
-- `days` (optional): Number of days to query (default: 7)
-- `startDate` (optional): Start date in YYYY-MM-DD format
-- `endDate` (optional): End date in YYYY-MM-DD format
-- `skipCache` (optional): Set to `true` to bypass cache
-
-### GET /api/metrics/:namespaceId
-Fetch metrics for a specific namespace.
-
-**Path Parameters:**
-- `namespaceId`: The KV namespace ID
-
-**Query Parameters:** Same as above
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `range` | string | Time range: `24h`, `7d`, or `30d` (default: `7d`) |
+| `namespaceId` | string | Filter to specific namespace (optional) |
+| `skipCache` | boolean | Set to `true` to bypass cache |
 
 ### Response Format
+
 ```json
 {
-  "namespaceId": "abc123" | null,
-  "startDate": "2024-12-01",
-  "endDate": "2024-12-09",
-  "totalOperations": 15420,
-  "operationsByType": {
-    "read": 12000,
-    "write": 3000,
-    "delete": 400,
-    "list": 20
+  "summary": {
+    "timeRange": "7d",
+    "startDate": "2026-01-01",
+    "endDate": "2026-01-08",
+    "totalOperations": 15420,
+    "operationsByType": {
+      "read": 12000,
+      "write": 3000,
+      "delete": 400,
+      "list": 20
+    },
+    "avgLatencyMs": {
+      "p50": 2.5,
+      "p90": 5.1,
+      "p99": 12.3
+    },
+    "totalKeyCount": 7500,
+    "totalByteCount": 52428800,
+    "namespaceCount": 3
   },
-  "avgLatencyMs": {
-    "read": { "p50": 2.5, "p90": 5.1, "p99": 12.3 },
-    "write": { "p50": 15.2, "p90": 28.4, "p99": 45.7 }
-  },
-  "dataPoints": [
+  "byNamespace": [
     {
-      "date": "2024-12-09",
+      "namespaceId": "abc123",
+      "namespaceName": "production-cache",
+      "totalOperations": 10000,
+      "operationsByType": { "read": 8000, "write": 2000 },
+      "p50LatencyMs": 2.1,
+      "p90LatencyMs": 4.5,
+      "p99LatencyMs": 10.2,
+      "currentKeyCount": 5000,
+      "currentByteCount": 40000000
+    }
+  ],
+  "operationsSeries": [
+    {
+      "date": "2026-01-08",
+      "namespaceId": "abc123",
       "actionType": "read",
       "requests": 1500,
       "latencyMsP50": 2.4,
       "latencyMsP90": 4.8,
       "latencyMsP99": 11.2
     }
+  ],
+  "storageSeries": [
+    {
+      "date": "2026-01-08",
+      "namespaceId": "abc123",
+      "keyCount": 5000,
+      "byteCount": 40000000
+    }
   ]
 }
 ```
 
+## GraphQL Datasets
+
+KV Manager queries two Cloudflare GraphQL Analytics datasets:
+
+| Dataset | Metrics Provided |
+|---------|-----------------|
+| `kvOperationsAdaptiveGroups` | Request counts, latency percentiles (P50, P90, P99), action types |
+| `kvStorageAdaptiveGroups` | Key count, byte count per namespace |
+
 ## Notes
 
 - Metrics data comes from Cloudflare's Analytics API and may have a delay of a few minutes
-- Data is retained for approximately 3 months
+- Storage data is available for up to 31 days
 - The API token must have `Account Analytics:Read` permission to access metrics
+- In local development mode, mock data is displayed automatically
 
 ## See Also
 
 - [[Job History]] - View operation history and status
 - [[Audit Logging]] - Detailed audit trail of all operations
+- [[Health Dashboard]] - System health overview

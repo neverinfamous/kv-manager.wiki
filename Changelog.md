@@ -31,6 +31,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `react`: 19.2.1 → 19.2.3
   - `react-dom`: 19.2.1 → 19.2.3
 
+### Added
+- **Health Dashboard**: New tab providing at-a-glance operational status
+  - System health score (0-100) based on job failures, backup coverage, and metadata tracking
+  - Summary cards: Namespaces, Keys Tracked, R2 Backups, Recent Jobs
+  - Failed jobs alert with error counts and timestamps
+  - Low metadata coverage warnings for namespaces needing attention
+  - R2 backup status with last backup date
+  - Namespace organization stats (colors, metadata coverage)
+  - 2-minute cache TTL with manual refresh capability
+  - Backend: parallelized D1 queries with graceful degradation
+  - Mock data for local development mode
+
+- **Cross-Namespace Bulk Key Migration**: Migrate keys between namespaces with rollback support
+  - Two API endpoints: `/api/migrate/keys` (selected keys) and `/api/migrate/namespace` (all keys)
+  - Cutover modes: `copy` (keep source) and `copy_delete` (remove source after verification)
+  - TTL preservation: Maintains key expiration during migration
+  - D1 metadata migration: Transfers tags and custom_metadata to target namespace
+  - Pre-migration R2 backup: Optional safety backup before migration (recommended for `copy_delete`)
+  - Verification step: Confirms target contains all migrated keys before source deletion
+  - Progress tracking: Integrated with job history and real-time polling
+  - Batch operations: Uses Cloudflare bulk API (10K keys per batch) for efficiency
+  - Audit logging: Full trail of migration operations for compliance
+
+- **Enhanced Metrics Dashboard with Storage Tab**: Upgraded metrics dashboard with tabbed interface
+  - **Operations Tab**: View operational metrics (read/write counts, latency percentiles)
+  - **Storage Tab**: View storage metrics (key count, byte count) per namespace with trend indicators
+  - New GraphQL dataset: `kvStorageAdaptiveGroups` for storage metrics alongside existing `kvOperationsAdaptiveGroups`
+  - Time range selector: Last 24 hours, Last 7 days, Last 30 days
+  - Storage summary cards with trending arrows (green/red) showing storage growth or decline
+  - Namespace breakdown table with sortable columns and expandable rows
+  - Updated API response format with `summary`, `byNamespace`, `operationsSeries`, and `storageSeries`
+
 ## [2.1.0] - 2025-12-11
 
 ### Added

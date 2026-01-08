@@ -25,6 +25,7 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 - **[[Import and Export]]** - Data migration and backups
 - **[[R2 Backup and Restore]]** - Cloud backup to R2 storage
 - **[[Job History]]** - Tracking and monitoring bulk operations
+- **[[Health Dashboard]]** - At-a-glance operational status and health score
 - **[[Audit Logging]]** - Operation history and compliance
 - **[[Webhooks]]** - Event-driven HTTP notifications
 
