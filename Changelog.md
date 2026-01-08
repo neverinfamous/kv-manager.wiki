@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- **CI/CD CodeQL Gating**: Fixed GitHub Actions workflows to properly block Docker pushes when CodeQL detects issues
+  - Added `fail-on: error` to embedded CodeQL job in `docker-publish.yml` workflow
+  - Previously, CodeQL would detect issues and upload to GitHub Security but the job would not fail
+  - Without this setting, the `build-platform` job (which has `needs: [lint, codeql]`) would proceed with Docker push
+  - Updated standalone `codeql.yml` workflow for consistency
+
+### Fixed
+- **CodeQL Semicolon Insertion**: Fixed automatic semicolon insertion warning in `handleMigrate` function (`App.tsx:929`)
+  - Added explicit semicolon to `setError('')` statement to avoid reliance on JavaScript's automatic semicolon insertion
+  - Resolves CodeQL alert #46 (`js/automatic-semicolon-insertion`)
+
 ## [2.2.0] - 2026-01-08
 
 ### Security
