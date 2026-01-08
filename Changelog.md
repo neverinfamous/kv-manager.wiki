@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-01-08
+
 ### Security
 - **Stack Trace Exposure Prevention**: Fixed CodeQL security alerts by preventing internal error details from being exposed to users
   - Replaced exposed error messages in `worker/routes/colors.ts` (2 instances) with generic user-facing messages

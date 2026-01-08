@@ -48,7 +48,7 @@ Job fails with "Memory exceeded" error
 **Environment**
 - Browser: Chrome 120
 - OS: macOS 14.1
-- KV Manager: v2.1.0
+- KV Manager: v2.2.0
 ```
 
 ### Suggest Features
