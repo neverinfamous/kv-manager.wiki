@@ -4,7 +4,7 @@ This guide covers setting up KV Manager for local development.
 
 ## Prerequisites
 
-- **Node.js** 18 or higher
+- **Node.js** 20 or higher
 - **npm** or **yarn**
 - **Wrangler CLI** (`npm install -g wrangler`)
 
@@ -146,7 +146,7 @@ npm install -g wrangler
 
 **Error:** `Node version too old`
 
-**Solution:** Update to Node.js 18 or higher:
+**Solution:** Update to Node.js 20 or higher:
 
 ```bash
 node --version  # Check current version

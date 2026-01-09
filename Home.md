@@ -48,16 +48,30 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 
 ### Local Development
 
+Install dependencies:
+
 ```bash
-# Install dependencies
 npm install
+```
 
-# Initialize D1 database
+Initialize D1 database:
+
+```bash
 npx wrangler d1 execute kv-manager-metadata-dev --local --file=worker/schema.sql
+```
 
-# Start development servers
-npm run dev  # Terminal 1 (Frontend)
-npx wrangler dev --config wrangler.dev.toml --local  # Terminal 2 (Worker)
+Start development servers (2 terminals):
+
+**Terminal 1** — Frontend:
+
+```bash
+npm run dev
+```
+
+**Terminal 2** — Worker:
+
+```bash
+npx wrangler dev --config wrangler.dev.toml --local
 ```
 
 Access at: http://localhost:5173
@@ -94,7 +108,7 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** React 19.2.0 + TypeScript 5.9.3 + Vite 7.2.2 + Tailwind CSS 3.4.18
+- **Frontend:** React 19.2.3 + TypeScript 5.9.3 + Vite 7.3.1 + Tailwind CSS 4.1.17
 - **Backend:** Cloudflare Workers + KV + D1 + R2 + Durable Objects
 - **Auth:** Cloudflare Access (Zero Trust)
 - **UI:** shadcn/ui components
@@ -102,7 +116,7 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 ## 📝 Version
 
 **Current Version:** v2.2.0  
-**Last Updated:** January 8, 2026
+**Last Updated:** January 9, 2026
 
 ## 🤝 Support
 

@@ -143,8 +143,6 @@ docker run -d \
 Create `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
-
 services:
   kv-manager:
     image: writenotenow/kv-manager:latest
@@ -177,14 +175,12 @@ POLICY_AUD=your_cloudflare_access_aud_tag
 Start:
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ### Production Configuration
 
 ```yaml
-version: '3.8'
-
 services:
   kv-manager:
     image: writenotenow/kv-manager:2.2.0  # Pin version
@@ -221,8 +217,6 @@ networks:
 ### Behind Reverse Proxy (Traefik)
 
 ```yaml
-version: '3.8'
-
 services:
   kv-manager:
     image: writenotenow/kv-manager:latest
@@ -431,8 +425,6 @@ kubectl create secret generic kv-manager-secrets \
 ### Network Isolation
 
 ```yaml
-version: '3.8'
-
 services:
   kv-manager:
     image: writenotenow/kv-manager:latest
@@ -549,8 +541,8 @@ docker run -d [same options] writenotenow/kv-manager:latest
 ### Using Docker Compose
 
 ```bash
-docker-compose pull
-docker-compose up -d
+docker compose pull
+docker compose up -d
 ```
 
 ## Available Tags
