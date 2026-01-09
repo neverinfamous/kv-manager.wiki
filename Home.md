@@ -106,13 +106,6 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 - **Job History** - Complete audit trail with event timelines
 - **Dark Mode** - System-aware theme support
 
-## 🛠️ Tech Stack
-
-- **Frontend:** React 19.2.3 + TypeScript 5.9.3 + Vite 7.3.1 + Tailwind CSS 4.1.17
-- **Backend:** Cloudflare Workers + KV + D1 + R2 + Durable Objects
-- **Auth:** Cloudflare Access (Zero Trust)
-- **UI:** shadcn/ui components
-
 ## 📝 Version
 
 **Current Version:** v2.2.0  
