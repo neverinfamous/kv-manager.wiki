@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Without this setting, the `build-platform` job (which has `needs: [lint, codeql]`) would proceed with Docker push
   - Updated standalone `codeql.yml` workflow for consistency
 
+### Changed
+- **Dependency Updates**: Updated npm dependencies to latest versions
+  - `@cloudflare/workers-types`: 4.20260108.0 → 4.20260109.0
+
 ### Fixed
 - **CodeQL Semicolon Insertion**: Fixed automatic semicolon insertion warning in `handleMigrate` function (`App.tsx:929`)
   - Added explicit semicolon to `setError('')` statement to avoid reliance on JavaScript's automatic semicolon insertion
