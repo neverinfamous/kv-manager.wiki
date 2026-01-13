@@ -38,5 +38,5 @@
 **Links**
 - [GitHub Repository](https://github.com/neverinfamous/kv-manager)
 - [Live Demo](https://kv.adamic.tech/)
-- [Release Article](https://adamic.tech/articles/2025-11-05-kv-manager-v1-0-0)
+- [Release Article](https://adamic.tech/articles/kv-manager)
 
