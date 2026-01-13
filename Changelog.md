@@ -16,7 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Dependency Updates**: Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260108.0 → 4.20260109.0
+  - `@cloudflare/workers-types`: 4.20260111.0 → 4.20260113.0
+  - `@types/node`: 25.0.6 → 25.0.7
+  - `typescript-eslint`: 8.52.0 → 8.53.0
 
 ### Fixed
 - **CodeQL Semicolon Insertion**: Fixed automatic semicolon insertion warning in `handleMigrate` function (`App.tsx:929`)
