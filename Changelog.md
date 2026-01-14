@@ -15,10 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated standalone `codeql.yml` workflow for consistency
 
 ### Changed
+- **Node.js 24 LTS Baseline**: Upgraded from Node 20 to Node 24 LTS across all configurations
+  - Dockerfile updated to use `node:24-alpine` for both builder and runtime stages
+  - GitHub Actions workflows updated to use Node 24.x as primary version
+  - `package.json` now includes `engines` field requiring Node.js >=24.0.0
+  - README prerequisites updated to specify Node.js 24+ (LTS)
 - **Dependency Updates**: Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260111.0 → 4.20260113.0
-  - `@types/node`: 25.0.6 → 25.0.7
-  - `typescript-eslint`: 8.52.0 → 8.53.0
+  - `@cloudflare/workers-types`: 4.20260113.0 → 4.20260114.0
+  - `@types/node`: 25.0.7 → 25.0.8
+  - `wrangler`: 4.58.0 → 4.59.1
 
 ### Fixed
 - **CodeQL Semicolon Insertion**: Fixed automatic semicolon insertion warning in `handleMigrate` function (`App.tsx:929`)
