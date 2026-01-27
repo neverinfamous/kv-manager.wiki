@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Security
+
 - **CI/CD CodeQL Gating**: Fixed GitHub Actions workflows to properly block Docker pushes when CodeQL detects issues
   - Added `fail-on: error` to embedded CodeQL job in `docker-publish.yml` workflow
   - Previously, CodeQL would detect issues and upload to GitHub Security but the job would not fail
@@ -15,21 +16,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated standalone `codeql.yml` workflow for consistency
 
 ### Changed
+
 - **Node.js 24 LTS Baseline**: Upgraded from Node 20 to Node 24 LTS across all configurations
   - Dockerfile updated to use `node:24-alpine` for both builder and runtime stages
   - GitHub Actions workflows updated to use Node 24.x as primary version
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
 - **Dependency Updates**: Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260114.0 → 4.20260124.0
+  - `@cloudflare/workers-types`: 4.20260114.0 → 4.20260127.0
   - `@types/node`: 25.0.8 → 25.0.10
-  - `@types/react`: 19.2.8 → 19.2.9
+  - `@types/react`: 19.2.8 → 19.2.10
   - `globals`: 17.0.0 → 17.1.0
   - `lucide-react`: 0.562.0 → 0.563.0
-  - `typescript-eslint`: 8.53.0 → 8.53.1
-  - `wrangler`: 4.59.1 → 4.60.0
+  - `react`: 19.2.3 → 19.2.4
+  - `react-dom`: 19.2.3 → 19.2.4
+  - `typescript-eslint`: 8.53.0 → 8.54.0
+  - `wrangler`: 4.59.1 → 4.61.0
 
 ### Fixed
+
 - **CodeQL Semicolon Insertion**: Fixed automatic semicolon insertion warning in `handleMigrate` function (`App.tsx:929`)
   - Added explicit semicolon to `setError('')` statement to avoid reliance on JavaScript's automatic semicolon insertion
   - Resolves CodeQL alert #46 (`js/automatic-semicolon-insertion`)
@@ -37,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.2.0] - 2026-01-08
 
 ### Security
+
 - **Stack Trace Exposure Prevention**: Fixed CodeQL security alerts by preventing internal error details from being exposed to users
   - Replaced exposed error messages in `worker/routes/colors.ts` (2 instances) with generic user-facing messages
   - Replaced exposed error message in `worker/routes/import-export.ts` (1 instance) with generic user-facing message
@@ -44,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Prevents attackers from using stack traces to understand application structure and internal components
 
 ### Changed
+
 - **TailwindCSS v4 Upgrade**: Major upgrade from TailwindCSS 3.4.19 to 4.1.17
   - Migrated from `tailwindcss` PostCSS plugin to new `@tailwindcss/postcss` package
   - Replaced `@tailwind` directives with `@import "tailwindcss"` syntax
@@ -61,6 +68,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `react-dom`: 19.2.1 → 19.2.3
 
 ### Added
+
 - **Health Dashboard**: New tab providing at-a-glance operational status
   - System health score (0-100) based on job failures, backup coverage, and metadata tracking
   - Summary cards: Namespaces, Keys Tracked, R2 Backups, Recent Jobs
@@ -95,6 +103,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.1.0] - 2025-12-11
 
 ### Added
+
 - **Namespace Color Tags**: Visual color organization for namespaces in Grid and List views
   - 27-color palette organized in rows by hue (reds, oranges, yellows, greens, blues, purples, neutrals)
   - Color picker dropdown with fixed positioning to prevent clipping in table/grid layouts
@@ -111,7 +120,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - New API endpoints: `GET /api/keys/:namespaceId/colors`, `PUT /api/keys/:namespaceId/:keyName/color`
   - Database migration version 5 adds `key_colors` table
 - **Create Key Metadata Fields**: Enhanced Create Key dialog with full metadata support
-
   - KV Native Metadata (JSON) field with live validation and formatting via `JsonEditor`
   - Tags section with inline add/remove functionality (keyboard support: Enter to add)
   - Custom Metadata (JSON) field for D1-backed searchable metadata
@@ -119,6 +127,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Full WCAG accessibility: labeled inputs, aria-labels on remove buttons
 
 ### Fixed
+
 - **Bulk TTL Update UI Refresh**: Fixed Expiration column not updating after bulk TTL update
   - Added `skipCache` parameter to `loadKeys()` function
   - After bulk operations complete, keys list now fetches fresh data bypassing API cache
@@ -127,6 +136,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.0.0] - 2025-12-09
 
 ### Added
+
 - **Automated Database Migrations**: In-app database upgrade system with visual banner
   - Yellow upgrade banner appears when schema migrations are pending
   - One-click "Upgrade Now" button to apply all pending migrations
@@ -186,6 +196,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Full accessibility with ARIA labels and keyboard navigation
 
 ### Changed
+
 - **Build Optimization**: Significant reduction in bundle size and improved caching
   - Replaced 2MB Vite placeholder favicon with inline SVG data URI (~200 bytes)
   - Configured Vite manual chunks to split vendor libraries:
@@ -202,6 +213,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Better caching: vendor chunks rarely change, enabling browser cache reuse
 
 ### Fixed
+
 - **Edit Key Dialog TTL Not Loading**: Fixed TTL field not showing existing expiration when reopening Edit Key dialog
   - Backend GET key endpoint now fetches expiration from Cloudflare KV keys list endpoint
   - Frontend now calculates remaining TTL from expiration timestamp and displays it
@@ -256,6 +268,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Files affected: `webhooks.ts`, `keys.ts`, `namespaces.ts`, `import-export.ts`, `r2-backup.ts`, `search.ts`, `BulkOperationDO.ts`, `ImportExportDO.ts`, `ThemeContext.tsx`, `App.tsx`
 
 ### Changed
+
 - **Dependency Updates**: Updated all npm dependencies to latest versions
   - Wrangler: 4.50.0 → 4.53.0
   - @cloudflare/workers-types: 4.20251128.0 → 4.20251205.0
@@ -272,6 +285,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Tailwind CSS maintained at 3.4.18 (latest stable v3)
 
 ### Added
+
 - **Centralized Error Logging System** - Full integration of structured error logging across all worker modules
   - Converted 100+ ad-hoc `console.log/error/warn` statements to use centralized error logger
   - All logging now includes structured context: module, operation, namespaceId, keyName, userId, metadata
@@ -282,6 +296,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Files converted: BulkOperationDO, ImportExportDO, index.ts, all routes (admin, audit, backup, import-export, keys, metadata, namespaces, r2-backup, search, webhooks), utilities (auth, helpers, webhooks)
 
 ### Changed
+
 - **Maximum TypeScript Strictness** - All strict type-checking options enabled
   - All `strict` family options explicitly enabled
   - `exactOptionalPropertyTypes: true` - precise optional property handling
@@ -316,6 +331,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fixed `exactOptionalPropertyTypes` violations using conditional spreads
 
 ### Fixed
+
 - **Export Job Polling Rate Limits**: Fixed 429 "Too Many Requests" errors during namespace export
   - Increased base polling interval from 2s to 3s
   - Increased rate limit backoff from 3s to 5s (up to 15s max)
@@ -328,7 +344,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Error Logging Prefixes**: Added missing module prefixes to error logger
   - Added `worker` → `WRK_` prefix
-  - Added `export` → `EXP_` prefix  
+  - Added `export` → `EXP_` prefix
   - Added `import` → `IMP_` prefix
   - Added `jobs` → `JOB_` prefix
   - Added `job_audit` → `JOB_` prefix
@@ -355,6 +371,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fixed webhook test results to properly handle optional `statusCode` and `error` properties
 
 ### Removed
+
 - **WebSocket Support**: Removed unused WebSocket infrastructure
   - Removed WebSocket upgrade endpoint from worker
   - Removed WebSocket handler methods from Durable Objects (BulkOperationDO, ImportExportDO)
@@ -373,6 +390,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Rationale: Feature never worked after migration to HTTP polling, and jobs complete too quickly to make cancellation practical
 
 ### Added
+
 - **Webhook Management UI**: Full frontend interface for webhook configuration
   - New "Webhooks" tab in main navigation
   - Visual webhook list with status badges (enabled/disabled)
@@ -404,6 +422,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - New utilities: `worker/utils/error-logger.ts`, `worker/utils/webhooks.ts`
 
 ### Changed
+
 - **Documentation Consolidation**: Migration instructions integrated into main README
   - Removed separate `MIGRATION_GUIDE.md` - essential info now in README
   - Generic database names in examples (users choose their own)
@@ -455,6 +474,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Comprehensive import format documentation with field descriptions
 
 ### Changed
+
 - **Progress Tracking Simplified**: Removed WebSocket connections in favor of HTTP polling for increased reliability
   - Polling-only approach with 1-second intervals until job completion
   - Eliminates WebSocket connection failures, rate limiting, and complexity
@@ -470,6 +490,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - D1 entries always created for imported keys (enables search indexing)
 
 ### Fixed
+
 - **Import Metadata Handling**: Fixed incorrect metadata field mapping during imports
   - `metadata` field now correctly stored in KV native metadata (not D1)
   - `custom_metadata` field correctly stored in D1 database
@@ -493,7 +514,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Removed unconnected `<Label>` elements from Select components
   - Added `aria-label` attributes to all SelectTrigger components
   - Replaced spacing hack (`<Label>&nbsp;</Label>`) with proper flex layout
-  
 - **Database Schema**: Added missing columns to production databases
   - Created migrations for `job_audit_events` table
   - Created migrations for `current_key` and `percentage` columns in `bulk_jobs`
@@ -502,6 +522,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Migration guide provided at [MIGRATION_GUIDE.md](./MIGRATION_GUIDE.md)
 
 ### Technical Improvements
+
 - **TypeScript Types**: Updated `ImportParams` interface to support dual metadata system
   - Clarified `metadata` field for KV native metadata
   - Added `custom_metadata` field for D1 database storage
@@ -509,6 +530,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Comprehensive inline documentation for each field
 
 ### Added
+
 - **Migration Infrastructure**: Comprehensive migration system for database updates
   - Single migration file: `apply_all_migrations.sql` for one-step updates
   - Idempotent migrations safe to run multiple times
@@ -527,7 +549,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Enhanced UI Layout**: Responsive 3-column grid with 9 filter controls organized in 3 rows
   - New UI components: Popover and Calendar (react-day-picker with date-fns)
   - Real-time filter updates with automatic data reload
-  
 - **Enhanced Job History API**:
   - Extended `GET /api/jobs` endpoint with 7 new query parameters:
     - `namespace_id` - Filter by specific namespace
@@ -607,16 +628,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Schema already supports `cancelled` status in `bulk_jobs.status` and `job_audit_events.event_type`
 
 ### Changed
+
 - **Navigation Structure**:
   - Added "Job History" as a primary navigation tab alongside Namespaces, Search, and Audit Log
   - Reordered navigation to place Job History before Audit Log for better user flow
-  
 - **Bulk Operations Architecture**:
   - Refactored all bulk operations (delete, copy, TTL, tag) to be asynchronous
   - Operations now return immediately with `job_id`, `status`, and `ws_url` instead of waiting for completion
   - Progress tracking moved from simple status checks to detailed WebSocket-based updates
   - Bulk operations now show detailed progress: X of Y keys processed, current key name, percentage
-  
 - **Import/Export Flow**:
   - Export operations no longer block the HTTP request
   - Import operations process files asynchronously in the background
@@ -633,6 +653,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Persistent job history accessible from dedicated navigation tab
 
 ### Technical Improvements
+
 - **New Frontend Components**:
   - `JobHistory.tsx` - Full-page job list view with filtering and pagination
   - `JobHistoryDialog.tsx` - Modal component for detailed event timeline visualization
@@ -665,6 +686,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cancel button component in `BulkProgressDialog` with appropriate disabled states and visual feedback
 
 ### Fixed
+
 - **Bulk Operations Job Completion**: Fixed bulk operations never completing due to Durable Object not being invoked
   - Changed fire-and-forget pattern to `await stub.fetch(doRequest)` in all bulk operation routes
   - Affects bulk delete, bulk copy, bulk TTL, and bulk tag operations
@@ -698,6 +720,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2025-11-05
 
 ### Added
+
 - Initial release of Cloudflare KV Manager
 - Full namespace management (create, delete, rename, browse)
 - Complete key operations with CRUD functionality
@@ -717,6 +740,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reverse proxy configurations (Nginx, Traefik, Caddy)
 
 ### Technical
+
 - React 19.2.0 + TypeScript 5.9.3 frontend
 - Vite 7.1.12 build system
 - Tailwind CSS 3.4.18 + shadcn/ui components
@@ -735,4 +759,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Docker Hub](https://hub.docker.com/r/writenotenow/kv-manager)
 - [Live Demo](https://kv.adamic.tech/)
 - [Release Article](https://adamic.tech/articles/2025-11-05-kv-manager-v1-0-0)
-
