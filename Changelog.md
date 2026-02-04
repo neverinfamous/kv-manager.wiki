@@ -38,6 +38,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CodeQL Semicolon Insertion**: Fixed automatic semicolon insertion warning in `handleMigrate` function (`App.tsx:929`)
   - Added explicit semicolon to `setError('')` statement to avoid reliance on JavaScript's automatic semicolon insertion
   - Resolves CodeQL alert #46 (`js/automatic-semicolon-insertion`)
+- **ESLint Zero-Suppression Sweep**: Eliminated all 12 `eslint-disable` comments through proper code refactoring
+  - **react-refresh/only-export-components**: Extracted utility variants to separate files
+    - Created `badge-variants.ts` and `button-variants.ts` for CVA variants
+    - Created `theme-context-types.ts` to separate context definition from `ThemeProvider` component
+    - Updated `calendar.tsx` to import from `button-variants.ts`
+  - **react-hooks/exhaustive-deps**: Converted inline functions to `useCallback` with proper dependencies
+    - `AuditLog.tsx`: Converted `loadLogs` to `useCallback`
+    - `JobHistory.tsx`: Converted `loadJobs` to `useCallback` with functional state updates
+    - `JobHistoryDialog.tsx`: Converted `loadEvents` to `useCallback`
+    - `MetadataEditor.tsx`: Converted `loadMetadata` to `useCallback`
+    - `SearchKeys.tsx`: Converted `performSearch` to `useCallback`
+    - `useNamespaceViewPreference.ts`: Removed redundant mount-only sync (useState initializer handles SSR)
+  - **@typescript-eslint/no-unused-vars**: Made `wsUrl` optional in `useBulkJobProgress` hook for API compatibility
+  - **@typescript-eslint/no-explicit-any**: Replaced `any` types with proper typing
+    - `api.ts`: `inFlightRequests` now uses `Promise<unknown>` instead of `Promise<any>`
+    - `worker/index.ts`: ASSETS.fetch uses `unknown` intermediate cast instead of `any`
 
 ## [2.2.0] - 2026-01-08
 
