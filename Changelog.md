@@ -21,10 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added `eslint-plugin-react-hooks` eslint peer dep override (plugin hasn't declared ESLint 10 support yet)
   - Removed `brace-expansion` override (no longer needed; was incompatible with minimatch 10.x)
 
+### CI/CD
+
+- **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
+  - Dependabot will still open PRs for visibility into available updates
+  - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments
+
 ### Dependencies
 
 - **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260302.0
-- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.0
+- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
 - **@types/node**: Updated 25.2.3 → 25.3.0
 - **@types/react**: Updated 19.2.13 → 19.2.14
 - **eslint**: Updated 9.39.2 → 10.0.1
@@ -32,9 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.1
 - **lucide-react**: Updated 0.563.0 → 0.575.0
 - **tailwind-merge**: Updated 3.4.0 → 3.5.0
-- **tailwindcss**: Updated 4.1.18 → 4.2.0
-- **typescript-eslint**: Updated 8.55.0 → 8.56.0
-- **wrangler**: Updated 4.64.0 → 4.67.0
+- **tailwindcss**: Updated 4.1.18 → 4.2.1
+- **typescript-eslint**: Updated 8.55.0 → 8.56.1
+- **wrangler**: Updated 4.64.0 → 4.67.1
 
 ### Security
 
