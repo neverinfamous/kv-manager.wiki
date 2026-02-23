@@ -7,14 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Security
-
-- **CI/CD CodeQL Gating**: Fixed GitHub Actions workflows to properly block Docker pushes when CodeQL detects issues
-  - Added `fail-on: error` to embedded CodeQL job in `docker-publish.yml` workflow
-  - Previously, CodeQL would detect issues and upload to GitHub Security but the job would not fail
-  - Without this setting, the `build-platform` job (which has `needs: [lint, codeql]`) would proceed with Docker push
-  - Updated standalone `codeql.yml` workflow for consistency
-
 ### Changed
 
 - **Node.js 24 LTS Baseline**: Upgraded from Node 20 to Node 24 LTS across all configurations
@@ -22,20 +14,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - GitHub Actions workflows updated to use Node 24.x as primary version
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
-- **Dependency Updates**: Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260114.0 → 4.20260210.0
-  - `@types/node`: 25.0.8 → 25.2.3
-  - `@types/react`: 19.2.8 → 19.2.13
-  - `@vitejs/plugin-react`: 5.1.2 → 5.1.4
-  - `esbuild`: 0.27.2 → 0.27.3
-  - `eslint-plugin-react-refresh`: 0.4.26 → 0.5.0
-  - `globals`: 17.0.0 → 17.3.0
-  - `lucide-react`: 0.562.0 → 0.563.0
-  - `react`: 19.2.3 → 19.2.4
-  - `react-day-picker`: 9.13.0 → 9.13.2
-  - `react-dom`: 19.2.3 → 19.2.4
-  - `typescript-eslint`: 8.53.0 → 8.55.0
-  - `wrangler`: 4.59.1 → 4.64.0
+- **ESLint 10 Migration**: Upgraded from ESLint 9 to ESLint 10
+  - Updated `eslint` 9.39.2 → 10.0.1 and `@eslint/js` 9.39.2 → 10.0.1
+  - Fixed 2 `no-useless-assignment` violations in `worker/index.ts` and `src/components/JobHistoryDialog.tsx`
+  - Updated `tsconfig.app.json` target/lib from ES2020 → ES2022 (required for `Error` `cause` option)
+  - Added `eslint-plugin-react-hooks` eslint peer dep override (plugin hasn't declared ESLint 10 support yet)
+  - Removed `brace-expansion` override (no longer needed; was incompatible with minimatch 10.x)
+
+### Dependencies
+
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260302.0
+- **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.0
+- **@types/node**: Updated 25.2.3 → 25.3.0
+- **@types/react**: Updated 19.2.13 → 19.2.14
+- **eslint**: Updated 9.39.2 → 10.0.1
+- **@eslint/js**: Updated 9.39.2 → 10.0.1
+- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.1
+- **lucide-react**: Updated 0.563.0 → 0.575.0
+- **tailwind-merge**: Updated 3.4.0 → 3.5.0
+- **tailwindcss**: Updated 4.1.18 → 4.2.0
+- **typescript-eslint**: Updated 8.55.0 → 8.56.0
+- **wrangler**: Updated 4.64.0 → 4.67.0
+
+### Security
+
+- **GHSA-3ppc-4f35-3m26** (minimatch ReDoS): Resolved all npm audit vulnerabilities
+  - ESLint 10 upgrade eliminated eslint-chain minimatch vulnerability
+  - Added `@typescript-eslint/typescript-estree` minimatch override ^10.2.1 for remaining transitive dependency
+  - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
+- **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.2 → 7.5.8
+- **CI/CD CodeQL Deprecation Fix**: Removed deprecated `fail-on: error` input from `github/codeql-action/analyze@v4` in both `codeql.yml` and `docker-publish.yml` workflows
 
 ### Fixed
 
