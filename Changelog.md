@@ -29,24 +29,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
-- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260302.0
+- **@cloudflare/workers-types**: Updated 4.20260210.0 → 4.20260305.0
 - **@tailwindcss/postcss**: Updated 4.1.18 → 4.2.1
-- **@types/node**: Updated 25.2.3 → 25.3.0
+- **@types/node**: Updated 25.2.3 → 25.3.3
 - **@types/react**: Updated 19.2.13 → 19.2.14
-- **eslint**: Updated 9.39.2 → 10.0.1
+- **eslint**: Updated 9.39.2 → 10.0.2
 - **@eslint/js**: Updated 9.39.2 → 10.0.1
-- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.1
+- **eslint-plugin-react-refresh**: Updated 0.5.0 → 0.5.2
+- **globals**: Updated 17.3.0 → 17.4.0
 - **lucide-react**: Updated 0.563.0 → 0.575.0
+- **react-day-picker**: Updated 9.13.2 → 9.14.0
 - **tailwind-merge**: Updated 3.4.0 → 3.5.0
 - **tailwindcss**: Updated 4.1.18 → 4.2.1
 - **typescript-eslint**: Updated 8.55.0 → 8.56.1
-- **wrangler**: Updated 4.64.0 → 4.67.1
+- **wrangler**: Updated 4.64.0 → 4.69.0
 
 ### Security
 
+- **GHSA-7r86-cg39-jmmj** (minimatch ReDoS, high severity): Patched combinatorial backtracking in `matchOne()` with multiple non-adjacent GLOBSTAR segments
+  - Updated minimatch override from `^10.2.1` → `^10.2.3` (resolves to 10.2.4)
+  - Replaced scoped `@typescript-eslint/typescript-estree` override with top-level `minimatch` override to cover all transitive paths (eslint + typescript-estree)
+  - **Docker**: Added minimatch@10.2.4 patch for npm CLI's bundled minimatch in both builder and runtime stages
 - **GHSA-3ppc-4f35-3m26** (minimatch ReDoS): Resolved all npm audit vulnerabilities
   - ESLint 10 upgrade eliminated eslint-chain minimatch vulnerability
-  - Added `@typescript-eslint/typescript-estree` minimatch override ^10.2.1 for remaining transitive dependency
   - Removed `brace-expansion` ^2.0.2 override (incompatible with minimatch 10.x; original vulnerability no longer relevant)
 - **CVE-2026-26960** (tar path traversal): Updated tar override 7.5.2 → 7.5.8
 - **CI/CD CodeQL Deprecation Fix**: Removed deprecated `fail-on: error` input from `github/codeql-action/analyze@v4` in both `codeql.yml` and `docker-publish.yml` workflows
