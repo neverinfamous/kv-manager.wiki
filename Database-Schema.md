@@ -5,6 +5,7 @@ Complete reference for KV Manager's D1 (SQLite) database schema.
 ## Overview
 
 KV Manager uses Cloudflare D1 (SQLite) to store:
+
 - Custom metadata and tags
 - Audit logs
 - Bulk job tracking
@@ -37,6 +38,7 @@ CREATE INDEX idx_key_metadata_tags ON key_metadata(tags);
 ```
 
 **Columns:**
+
 - `id` - Auto-increment primary key
 - `namespace_id` - Cloudflare KV namespace ID
 - `key_name` - Key name (up to 512 bytes)
@@ -46,6 +48,7 @@ CREATE INDEX idx_key_metadata_tags ON key_metadata(tags);
 - `updated_at` - When metadata was last modified
 
 **Example Row:**
+
 ```sql
 INSERT INTO key_metadata VALUES (
   1,
@@ -59,6 +62,7 @@ INSERT INTO key_metadata VALUES (
 ```
 
 **Usage:**
+
 - Search by key name
 - Filter by tags
 - Query custom metadata
@@ -88,6 +92,7 @@ CREATE INDEX idx_audit_log_job ON audit_log(job_id);
 ```
 
 **Columns:**
+
 - `id` - Auto-increment primary key
 - `timestamp` - When operation occurred (ISO 8601)
 - `user_email` - Email from JWT token
@@ -98,6 +103,7 @@ CREATE INDEX idx_audit_log_job ON audit_log(job_id);
 - `job_id` - Link to bulk_jobs table (NULL for individual ops)
 
 **Example Row:**
+
 ```sql
 INSERT INTO audit_log VALUES (
   1,
@@ -112,6 +118,7 @@ INSERT INTO audit_log VALUES (
 ```
 
 **Operation Types:**
+
 - `create` - Key created
 - `update` - Key modified
 - `delete` - Key deleted
@@ -155,6 +162,7 @@ CREATE INDEX idx_bulk_jobs_started ON bulk_jobs(started_at);
 ```
 
 **Columns:**
+
 - `job_id` - Unique job identifier (e.g., "job_abc123")
 - `user_email` - User who started the job
 - `namespace_id` - Target namespace
@@ -170,6 +178,7 @@ CREATE INDEX idx_bulk_jobs_started ON bulk_jobs(started_at);
 - `metadata` - JSON string with additional job data
 
 **Example Row:**
+
 ```sql
 INSERT INTO bulk_jobs VALUES (
   'job_abc123',
@@ -189,12 +198,14 @@ INSERT INTO bulk_jobs VALUES (
 ```
 
 **Status Values:**
+
 - `queued` - Waiting to start
 - `running` - Currently processing
 - `completed` - Finished successfully
 - `failed` - Failed with errors
 
 **Operation Types:**
+
 - `export` - Export namespace
 - `import` - Import keys
 - `bulk_copy` - Copy keys
@@ -227,6 +238,7 @@ CREATE INDEX idx_job_audit_events_timestamp ON job_audit_events(timestamp);
 ```
 
 **Columns:**
+
 - `id` - Auto-increment primary key
 - `job_id` - Foreign key to bulk_jobs
 - `event_type` - Type of event
@@ -235,6 +247,7 @@ CREATE INDEX idx_job_audit_events_timestamp ON job_audit_events(timestamp);
 - `metadata` - JSON string with event details
 
 **Example Rows:**
+
 ```sql
 -- Job started
 INSERT INTO job_audit_events VALUES (
@@ -268,6 +281,7 @@ INSERT INTO job_audit_events VALUES (
 ```
 
 **Event Types:**
+
 - `started` - Job began
 - `progress_25` - 25% complete
 - `progress_50` - 50% complete
@@ -293,6 +307,7 @@ CREATE INDEX idx_namespace_metadata_last_accessed ON namespace_metadata(last_acc
 ```
 
 **Columns:**
+
 - `namespace_id` - Cloudflare KV namespace ID
 - `first_accessed` - When namespace was first accessed
 - `last_accessed` - When namespace was last accessed
@@ -301,6 +316,7 @@ CREATE INDEX idx_namespace_metadata_last_accessed ON namespace_metadata(last_acc
 - `notes` - Optional notes (JSON)
 
 **Example Row:**
+
 ```sql
 INSERT INTO namespace_metadata VALUES (
   'a1b2c3d4e5f6g7h8',
@@ -331,11 +347,13 @@ namespace_metadata ──< (namespace_id) unique
 All indexes are created for query performance:
 
 **key_metadata:**
+
 - `idx_key_metadata_namespace` - Queries by namespace
 - `idx_key_metadata_key` - Search by key name
 - `idx_key_metadata_tags` - Filter by tags
 
 **audit_log:**
+
 - `idx_audit_log_timestamp` - Date range queries
 - `idx_audit_log_user` - User-specific logs
 - `idx_audit_log_namespace` - Namespace logs
@@ -343,17 +361,20 @@ All indexes are created for query performance:
 - `idx_audit_log_job` - Link to jobs
 
 **bulk_jobs:**
+
 - `idx_bulk_jobs_user` - User's jobs
 - `idx_bulk_jobs_namespace` - Namespace jobs
 - `idx_bulk_jobs_status` - Filter by status
 - `idx_bulk_jobs_started` - Sort by start time
 
 **job_audit_events:**
+
 - `idx_job_audit_events_job_id` - Job events
 - `idx_job_audit_events_user_email` - User events
 - `idx_job_audit_events_timestamp` - Time-based queries
 
 **namespace_metadata:**
+
 - `idx_namespace_metadata_last_accessed` - Recently accessed
 
 ## Common Queries
@@ -406,7 +427,7 @@ ORDER BY timestamp ASC;
 ### Get Job with Events
 
 ```sql
-SELECT 
+SELECT
   j.*,
   e.event_type,
   e.timestamp AS event_timestamp,
@@ -424,6 +445,7 @@ ORDER BY e.timestamp ASC;
 Several columns store JSON data:
 
 **key_metadata.custom_metadata:**
+
 ```json
 {
   "email": "user@example.com",
@@ -435,11 +457,13 @@ Several columns store JSON data:
 ```
 
 **key_metadata.tags:**
+
 ```json
 ["production", "active", "v2"]
 ```
 
 **bulk_jobs.metadata:**
+
 ```json
 {
   "format": "json",
@@ -449,6 +473,7 @@ Several columns store JSON data:
 ```
 
 **job_audit_events.metadata:**
+
 ```json
 {
   "processed": 500,
@@ -462,16 +487,18 @@ Several columns store JSON data:
 
 ### Current Version
 
-Schema version: `v2.2.0`
+Schema version: `v2.2.1`
 
 ### Migrations
 
 Migration scripts in `worker/migrations/`:
+
 - `001_job_audit_events.sql` - Add job_audit_events table
 - `002_progress_tracking.sql` - Add current_key, percentage columns
 - `003_batch_metadata.sql` - Add metadata column to bulk_jobs
 
 **Apply all migrations:**
+
 ```bash
 wrangler d1 execute kv-manager-metadata --remote --file=worker/migrations/apply_all_migrations.sql
 ```
@@ -493,12 +520,14 @@ See [Cloudflare D1 documentation](https://developers.cloudflare.com/d1/platform/
 ### Practical Limits
 
 **Recommended:**
+
 - **key_metadata:** <1 million rows
 - **audit_log:** <10 million rows (archive old entries)
 - **bulk_jobs:** <100,000 rows
 - **job_audit_events:** <500,000 rows
 
 **Performance:**
+
 - Queries with indexes: <10ms
 - Full table scans: <1 second (for small tables)
 - Complex joins: <100ms
@@ -508,12 +537,14 @@ See [Cloudflare D1 documentation](https://developers.cloudflare.com/d1/platform/
 ### Archive Old Data
 
 **Audit logs older than 1 year:**
+
 ```sql
 DELETE FROM audit_log
 WHERE timestamp < datetime('now', '-1 year');
 ```
 
 **Completed jobs older than 90 days:**
+
 ```sql
 DELETE FROM bulk_jobs
 WHERE status IN ('completed', 'failed')
@@ -521,6 +552,7 @@ AND completed_at < datetime('now', '-90 days');
 ```
 
 **Orphaned job events:**
+
 ```sql
 DELETE FROM job_audit_events
 WHERE job_id NOT IN (SELECT job_id FROM bulk_jobs);
@@ -529,11 +561,13 @@ WHERE job_id NOT IN (SELECT job_id FROM bulk_jobs);
 ### Vacuum Database
 
 Reclaim space after deletions:
+
 ```sql
 VACUUM;
 ```
 
 **Run via Wrangler:**
+
 ```bash
 wrangler d1 execute kv-manager-metadata --remote --command="VACUUM"
 ```
@@ -541,6 +575,7 @@ wrangler d1 execute kv-manager-metadata --remote --command="VACUUM"
 ### Analyze Tables
 
 Update statistics for query optimizer:
+
 ```sql
 ANALYZE;
 ```
@@ -619,4 +654,3 @@ wrangler d1 execute kv-manager-metadata --remote --command="EXPLAIN QUERY PLAN S
 - **[[Migration Guide]]** - Upgrading database schema
 - **[[API Reference]]** - API endpoints that use D1
 - **[[Troubleshooting]]** - Database-related issues
-

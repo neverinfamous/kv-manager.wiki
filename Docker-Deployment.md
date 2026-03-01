@@ -24,6 +24,7 @@ Access at: http://localhost:8787
 ## Prerequisites
 
 ### Required
+
 - Docker 20.10+ or Podman
 - Cloudflare Account with:
   - Account ID
@@ -32,6 +33,7 @@ Access at: http://localhost:8787
   - D1 database created and initialized
 
 ### Optional
+
 - Docker Compose 2.0+ (for compose deployments)
 - Kubernetes 1.20+ (for k8s deployments)
 
@@ -39,20 +41,20 @@ Access at: http://localhost:8787
 
 ### Required Variables
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `ACCOUNT_ID` | Cloudflare Account ID | `a1b2c3d4e5f6...` |
-| `API_KEY` | Cloudflare API Token | `abc123...` |
+| Variable      | Description                   | Example                                 |
+| ------------- | ----------------------------- | --------------------------------------- |
+| `ACCOUNT_ID`  | Cloudflare Account ID         | `a1b2c3d4e5f6...`                       |
+| `API_KEY`     | Cloudflare API Token          | `abc123...`                             |
 | `TEAM_DOMAIN` | Cloudflare Access team domain | `https://yourteam.cloudflareaccess.com` |
-| `POLICY_AUD` | Cloudflare Access AUD tag | `abc123def456...` |
+| `POLICY_AUD`  | Cloudflare Access AUD tag     | `abc123def456...`                       |
 
 ### Optional Variables
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `PORT` | Application port | `8787` |
-| `NODE_ENV` | Node environment | `production` |
-| `LOG_LEVEL` | Logging level | `info` |
+| Variable    | Description      | Default      |
+| ----------- | ---------------- | ------------ |
+| `PORT`      | Application port | `8787`       |
+| `NODE_ENV`  | Node environment | `production` |
+| `LOG_LEVEL` | Logging level    | `info`       |
 
 ## Setup D1 Database
 
@@ -82,11 +84,13 @@ cd kv-manager
 ```
 
 **For new installations:**
+
 ```bash
 npx wrangler d1 execute kv-manager-metadata --remote --file=worker/schema.sql
 ```
 
 **For existing installations (upgrading):**
+
 ```bash
 npx wrangler d1 execute kv-manager-metadata --remote --file=worker/migrations/apply_all_migrations.sql
 ```
@@ -183,7 +187,7 @@ docker compose up -d
 ```yaml
 services:
   kv-manager:
-    image: writenotenow/kv-manager:2.2.0  # Pin version
+    image: writenotenow/kv-manager:2.2.1 # Pin version
     container_name: kv-manager
     ports:
       - "8787:8787"
@@ -278,50 +282,50 @@ spec:
         app: kv-manager
     spec:
       containers:
-      - name: kv-manager
-        image: writenotenow/kv-manager:2.2.0
-        ports:
-        - containerPort: 8787
-        env:
-        - name: ACCOUNT_ID
-          valueFrom:
-            secretKeyRef:
-              name: kv-manager-secrets
-              key: account-id
-        - name: API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: kv-manager-secrets
-              key: api-key
-        - name: TEAM_DOMAIN
-          valueFrom:
-            secretKeyRef:
-              name: kv-manager-secrets
-              key: team-domain
-        - name: POLICY_AUD
-          valueFrom:
-            secretKeyRef:
-              name: kv-manager-secrets
-              key: policy-aud
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 8787
-          initialDelaySeconds: 30
-          periodSeconds: 10
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 8787
-          initialDelaySeconds: 5
-          periodSeconds: 5
-        resources:
-          requests:
-            memory: "256Mi"
-            cpu: "100m"
-          limits:
-            memory: "512Mi"
-            cpu: "500m"
+        - name: kv-manager
+          image: writenotenow/kv-manager:2.2.1
+          ports:
+            - containerPort: 8787
+          env:
+            - name: ACCOUNT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: kv-manager-secrets
+                  key: account-id
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: kv-manager-secrets
+                  key: api-key
+            - name: TEAM_DOMAIN
+              valueFrom:
+                secretKeyRef:
+                  name: kv-manager-secrets
+                  key: team-domain
+            - name: POLICY_AUD
+              valueFrom:
+                secretKeyRef:
+                  name: kv-manager-secrets
+                  key: policy-aud
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8787
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8787
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
 ---
 apiVersion: v1
 kind: Service
@@ -331,9 +335,9 @@ spec:
   selector:
     app: kv-manager
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 8787
+    - protocol: TCP
+      port: 80
+      targetPort: 8787
   type: LoadBalancer
 ```
 
@@ -390,13 +394,14 @@ The container includes a health endpoint at `/health`:
 ```json
 {
   "status": "ok",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "uptime": 12345,
   "timestamp": "2025-11-22T12:00:00.000Z"
 }
 ```
 
 Use for:
+
 - Docker health checks
 - Load balancer probes
 - Kubernetes liveness/readiness
@@ -407,6 +412,7 @@ Use for:
 ### Use Secrets Management
 
 **Docker Swarm:**
+
 ```bash
 echo "your_account_id" | docker secret create kv_account_id -
 docker service create \
@@ -416,6 +422,7 @@ docker service create \
 ```
 
 **Kubernetes:**
+
 ```bash
 kubectl create secret generic kv-manager-secrets \
   --from-literal=account-id='your_account_id' \
@@ -429,7 +436,7 @@ services:
   kv-manager:
     image: writenotenow/kv-manager:latest
     networks:
-      - backend  # Internal only
+      - backend # Internal only
     environment:
       - ACCOUNT_ID=${ACCOUNT_ID}
       # ...
@@ -468,11 +475,13 @@ See **[[Troubleshooting]]** for complete troubleshooting guide.
 ### Container Won't Start
 
 Check logs:
+
 ```bash
 docker logs kv-manager
 ```
 
 Common issues:
+
 - Missing environment variables
 - Invalid API credentials
 - Port already in use
@@ -480,11 +489,13 @@ Common issues:
 ### Authentication Failures
 
 Verify:
+
 - `TEAM_DOMAIN` includes `https://`
 - `POLICY_AUD` is correct
 - User is allowed in Access policy
 
 Check logs:
+
 ```bash
 docker logs kv-manager | grep -i "auth\|jwt"
 ```
@@ -492,11 +503,13 @@ docker logs kv-manager | grep -i "auth\|jwt"
 ### Networking Issues
 
 Test connectivity:
+
 ```bash
 curl http://localhost:8787/health
 ```
 
 Check port mapping:
+
 ```bash
 docker port kv-manager
 ```
@@ -547,11 +560,11 @@ docker compose up -d
 
 ## Available Tags
 
-| Tag | Description |
-|-----|-------------|
-| `latest` | Latest stable release |
-| `v2.2.0` | Specific version (recommended for production) |
-| `sha-XXXXXX` | Commit SHA for reproducible builds |
+| Tag          | Description                                   |
+| ------------ | --------------------------------------------- |
+| `latest`     | Latest stable release                         |
+| `v2.2.1`     | Specific version (recommended for production) |
+| `sha-XXXXXX` | Commit SHA for reproducible builds            |
 
 ## Next Steps
 
@@ -559,4 +572,3 @@ docker compose up -d
 - **[[Security Best Practices]]** - Harden your deployment
 - **[[Troubleshooting]]** - Common issues
 - **[[User Guide]]** - Learn how to use KV Manager
-

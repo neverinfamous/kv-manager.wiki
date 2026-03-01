@@ -13,11 +13,13 @@ Thank you for your interest in contributing to KV Manager! This project welcomes
 Found a bug? Help us improve!
 
 **Before reporting:**
+
 - Check [existing issues](https://github.com/neverinfamous/kv-manager/issues)
 - Verify it's reproducible
 - Gather relevant information
 
 **Create an issue:**
+
 1. Go to [GitHub Issues](https://github.com/neverinfamous/kv-manager/issues/new)
 2. Choose "Bug Report" template
 3. Fill in all sections:
@@ -29,6 +31,7 @@ Found a bug? Help us improve!
    - Environment (OS, browser, Node version)
 
 **Example:**
+
 ```
 **Description**
 Export operation fails for namespaces with >10,000 keys
@@ -48,7 +51,7 @@ Job fails with "Memory exceeded" error
 **Environment**
 - Browser: Chrome 120
 - OS: macOS 14.1
-- KV Manager: v2.2.0
+- KV Manager: v2.2.1
 ```
 
 ### Suggest Features
@@ -56,6 +59,7 @@ Job fails with "Memory exceeded" error
 Have an idea for improvement?
 
 **Create a feature request:**
+
 1. Go to [GitHub Issues](https://github.com/neverinfamous/kv-manager/issues/new)
 2. Choose "Feature Request" template
 3. Describe:
@@ -65,6 +69,7 @@ Have an idea for improvement?
    - Additional context
 
 **Example:**
+
 ```
 **Problem**
 No way to schedule automatic backups
@@ -88,6 +93,7 @@ This would help teams maintain consistent backup schedules
 Documentation improvements are always welcome!
 
 **Areas to improve:**
+
 - Fix typos or unclear explanations
 - Add examples
 - Improve API documentation
@@ -95,6 +101,7 @@ Documentation improvements are always welcome!
 - Translate to other languages
 
 **How to contribute:**
+
 1. Edit wiki pages directly (if you have access)
 2. Or create issue with suggested changes
 3. Or submit PR with documentation updates
@@ -104,6 +111,7 @@ Documentation improvements are always welcome!
 Ready to code? Great!
 
 **Types of contributions:**
+
 - Bug fixes
 - New features
 - Performance improvements
@@ -125,12 +133,14 @@ Ready to code? Great!
 
 1. Fork the repository on GitHub
 2. Clone your fork:
+
 ```bash
 git clone https://github.com/YOUR_USERNAME/kv-manager.git
 cd kv-manager
 ```
 
 3. Add upstream remote:
+
 ```bash
 git remote add upstream https://github.com/neverinfamous/kv-manager.git
 ```
@@ -144,16 +154,19 @@ npm install
 ### Setup Development Environment
 
 1. Copy environment file:
+
 ```bash
 cp .env.example .env
 ```
 
 2. Initialize D1 database:
+
 ```bash
 npx wrangler d1 execute kv-manager-metadata-dev --local --file=worker/schema.sql
 ```
 
 3. (Optional) Create R2 bucket:
+
 ```bash
 npx wrangler r2 bucket create kv-manager-backups-dev
 ```
@@ -161,16 +174,19 @@ npx wrangler r2 bucket create kv-manager-backups-dev
 ### Run Development Servers
 
 **Terminal 1 - Frontend:**
+
 ```bash
 npm run dev
 ```
 
 **Terminal 2 - Worker:**
+
 ```bash
 npx wrangler dev --config wrangler.dev.toml --local
 ```
 
 **Access:**
+
 - Frontend: http://localhost:5173
 - Worker: http://localhost:8787
 
@@ -196,6 +212,7 @@ git checkout -b fix/bug-description
 ```
 
 **Branch naming:**
+
 - `feature/` - New features
 - `fix/` - Bug fixes
 - `docs/` - Documentation
@@ -205,11 +222,13 @@ git checkout -b fix/bug-description
 ### Make Changes
 
 **Follow code style:**
+
 - TypeScript for all code
 - ESLint and Prettier configured
 - Run linter before commit
 
 **Code quality:**
+
 ```bash
 # Run linter
 npm run lint
@@ -222,6 +241,7 @@ npm run format
 ```
 
 **Test your changes:**
+
 - Manual testing in browser
 - Test different scenarios
 - Verify no console errors
@@ -230,6 +250,7 @@ npm run format
 ### Commit Changes
 
 **Commit message format:**
+
 ```
 type(scope): Short description
 
@@ -240,6 +261,7 @@ Fixes #123
 ```
 
 **Types:**
+
 - `feat` - New feature
 - `fix` - Bug fix
 - `docs` - Documentation
@@ -249,6 +271,7 @@ Fixes #123
 - `chore` - Maintenance tasks
 
 **Examples:**
+
 ```bash
 git commit -m "feat(export): add NDJSON format support
 
@@ -286,29 +309,36 @@ git push origin feature/your-feature-name
    - Checklist items
 
 **PR template:**
+
 ```markdown
 ## Description
+
 Brief description of what this PR does
 
 ## Related Issues
+
 Fixes #123
 Related to #456
 
 ## Changes Made
+
 - Added NDJSON export support
 - Updated UI to show format selection
 - Added tests for NDJSON parsing
 
 ## Testing
+
 - [x] Tested manually in Chrome
 - [x] Tested manually in Firefox
 - [x] No console errors
 - [x] Linter passes
 
 ## Screenshots
+
 (if applicable)
 
 ## Checklist
+
 - [x] Code follows project style
 - [x] Self-review completed
 - [x] Documentation updated
@@ -320,6 +350,7 @@ Related to #456
 ### TypeScript
 
 **Use TypeScript everywhere:**
+
 ```typescript
 // ✅ Good
 interface Key {
@@ -339,6 +370,7 @@ function createKey(key: any) {
 ```
 
 **Prefer explicit types:**
+
 ```typescript
 // ✅ Good
 const keys: Key[] = [];
@@ -350,15 +382,16 @@ const keys = [];
 ### React Components
 
 **Functional components with hooks:**
+
 ```typescript
 // ✅ Good
 export function KeyList({ namespaceId }: Props) {
   const [keys, setKeys] = useState<Key[]>([]);
-  
+
   useEffect(() => {
     fetchKeys();
   }, [namespaceId]);
-  
+
   return <div>...</div>;
 }
 
@@ -369,6 +402,7 @@ export class KeyList extends React.Component {
 ```
 
 **Props interface:**
+
 ```typescript
 interface Props {
   namespaceId: string;
@@ -383,16 +417,19 @@ export function KeyList({ namespaceId, onKeySelect }: Props) {
 ### Naming Conventions
 
 **Files:**
+
 - `PascalCase.tsx` - React components
 - `camelCase.ts` - Utilities, hooks
 - `kebab-case.ts` - Route handlers
 
 **Variables:**
+
 - `camelCase` - Variables and functions
 - `PascalCase` - Components and types
 - `UPPER_CASE` - Constants
 
 **Examples:**
+
 ```typescript
 // Constants
 const MAX_KEY_SIZE = 512;
@@ -413,6 +450,7 @@ interface KeyMetadata {}
 ### Comments
 
 **Use JSDoc for functions:**
+
 ```typescript
 /**
  * Fetches keys from a namespace with pagination
@@ -422,13 +460,14 @@ interface KeyMetadata {}
  */
 async function fetchKeys(
   namespaceId: string,
-  cursor?: string
+  cursor?: string,
 ): Promise<KeyList> {
   // ...
 }
 ```
 
 **Inline comments for complex logic:**
+
 ```typescript
 // Calculate percentage, avoiding division by zero
 const percentage = totalKeys > 0 ? (processed / totalKeys) * 100 : 0;
@@ -439,6 +478,7 @@ const percentage = totalKeys > 0 ? (processed / totalKeys) * 100 : 0;
 ### Manual Testing
 
 **Test checklist:**
+
 - [ ] Feature works as intended
 - [ ] No console errors
 - [ ] No network errors
@@ -450,6 +490,7 @@ const percentage = totalKeys > 0 ? (processed / totalKeys) * 100 : 0;
 ### Testing Different Scenarios
 
 **Test edge cases:**
+
 - Empty state (no namespaces, no keys)
 - Large datasets (>10,000 keys)
 - Error conditions (network failures, invalid data)
@@ -459,6 +500,7 @@ const percentage = totalKeys > 0 ? (processed / totalKeys) * 100 : 0;
 ### Performance Testing
 
 **Check performance:**
+
 - Large list rendering
 - Bulk operation speed
 - Search performance
@@ -469,18 +511,21 @@ const percentage = totalKeys > 0 ? (processed / totalKeys) * 100 : 0;
 ### What Reviewers Look For
 
 **Code quality:**
+
 - Follows style guide
 - Well-structured and readable
 - No unnecessary complexity
 - Proper error handling
 
 **Functionality:**
+
 - Works as described
 - No regressions
 - Edge cases handled
 - Good user experience
 
 **Documentation:**
+
 - Code comments where needed
 - README updated if needed
 - API documentation updated
@@ -488,12 +533,14 @@ const percentage = totalKeys > 0 ? (processed / totalKeys) * 100 : 0;
 ### Addressing Feedback
 
 **Respond to comments:**
+
 - Be open to suggestions
 - Ask questions if unclear
 - Make requested changes
 - Push additional commits
 
 **Update PR:**
+
 ```bash
 # Make changes based on feedback
 git add .
@@ -502,6 +549,7 @@ git push origin feature/your-feature-name
 ```
 
 **Request re-review:**
+
 - Comment "Ready for re-review"
 - Address all comments
 - Resolve conversations
@@ -511,12 +559,14 @@ git push origin feature/your-feature-name
 ### After Approval
 
 **Maintainer will:**
+
 1. Approve PR
 2. Squash and merge (clean history)
 3. Delete branch
 4. Close related issues
 
 **Your PR is merged! 🎉**
+
 - Your contribution is in main branch
 - Will be included in next release
 - Thank you for contributing!
@@ -528,12 +578,14 @@ git push origin feature/your-feature-name
 We follow the [Contributor Covenant Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 **Be:**
+
 - Respectful
 - Professional
 - Constructive
 - Inclusive
 
 **Don't:**
+
 - Harass or discriminate
 - Use inappropriate language
 - Troll or spam
@@ -542,11 +594,13 @@ We follow the [Contributor Covenant Code of Conduct](https://www.contributor-cov
 ### Communication
 
 **Where to ask questions:**
+
 - [GitHub Discussions](https://github.com/neverinfamous/kv-manager/discussions) - General questions
 - [GitHub Issues](https://github.com/neverinfamous/kv-manager/issues) - Bugs and features
 - Email (admin@adamic.tech) - Private concerns
 
 **Response time:**
+
 - Issues: Within 48 hours
 - Pull requests: Within 1 week
 - Questions: Within 24-48 hours
@@ -556,6 +610,7 @@ We follow the [Contributor Covenant Code of Conduct](https://www.contributor-cov
 ### Contributors
 
 All contributors are recognized:
+
 - Listed in README
 - Mentioned in release notes
 - GitHub contributor badge
@@ -563,6 +618,7 @@ All contributors are recognized:
 ### Significant Contributions
 
 Major contributions may result in:
+
 - Maintainer status
 - Direct commit access
 - Recognition in project documentation
@@ -586,6 +642,7 @@ Major contributions may result in:
 ## Questions?
 
 Need help getting started?
+
 - Open a [GitHub Discussion](https://github.com/neverinfamous/kv-manager/discussions)
 - Email: admin@adamic.tech
 
@@ -597,4 +654,3 @@ Thank you for contributing to KV Manager! 🙏
 - **[[API Reference]]** - API documentation
 - **[[Troubleshooting]]** - Common development issues
 - **[[Security Best Practices]]** - Security considerations
-

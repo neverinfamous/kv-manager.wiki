@@ -11,12 +11,14 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 ## 📖 Documentation
 
 ### Getting Started
+
 - **[[Installation]]** - Set up KV Manager for local development
 - **[[Production Deployment]]** - Deploy to Cloudflare Workers
 - **[[Docker Deployment]]** - Run with Docker or Kubernetes
 - **[[Configuration]]** - Environment variables and settings
 
 ### Features & Usage
+
 - **[[Namespace Management]]** - Create, delete, and manage namespaces
 - **[[Key Operations]]** - CRUD operations for KV keys
 - **[[Metadata and Tags]]** - Working with metadata and tags
@@ -30,6 +32,7 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 - **[[Webhooks]]** - Event-driven HTTP notifications
 
 ### Technical Documentation
+
 - **[[Architecture]]** - System design and components
 - **[[API Reference]]** - Complete API documentation
 - **[[Database Schema]]** - D1 database structure
@@ -37,6 +40,7 @@ Welcome to the **KV Manager** documentation! This wiki provides comprehensive gu
 - **[[Authentication]]** - Cloudflare Access integration
 
 ### Guides & Resources
+
 - **[[User Guide]]** - Step-by-step usage instructions
 - **[[Migration Guide]]** - Upgrading from older versions
 - **[[Troubleshooting]]** - Common issues and solutions
@@ -108,8 +112,8 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 
 ## 📝 Version
 
-**Current Version:** v2.2.0  
-**Last Updated:** January 12, 2026
+**Current Version:** v2.2.1  
+**Last Updated:** March 1, 2026
 
 ## 🤝 Support
 
@@ -120,4 +124,3 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 ## 📄 License
 
 MIT License - see [LICENSE](https://github.com/neverinfamous/kv-manager/blob/main/LICENSE) for details
-
