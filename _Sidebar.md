@@ -33,7 +33,6 @@
 - [[Troubleshooting]]
 - [[Security Best Practices]]
 - [[Contributing]]
-- [[Changelog]]
 
 **Links**
 - [GitHub Repository](https://github.com/neverinfamous/kv-manager)
