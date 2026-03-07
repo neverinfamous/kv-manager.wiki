@@ -187,7 +187,7 @@ docker compose up -d
 ```yaml
 services:
   kv-manager:
-    image: writenotenow/kv-manager:2.2.1 # Pin version
+    image: writenotenow/kv-manager:<version> # Replace with latest tag
     container_name: kv-manager
     ports:
       - "8787:8787"
@@ -283,7 +283,7 @@ spec:
     spec:
       containers:
         - name: kv-manager
-          image: writenotenow/kv-manager:2.2.1
+          image: writenotenow/kv-manager:<version> # Replace with latest tag
           ports:
             - containerPort: 8787
           env:
@@ -394,7 +394,7 @@ The container includes a health endpoint at `/health`:
 ```json
 {
   "status": "ok",
-  "version": "2.2.1",
+  "version": "<current_version>",
   "uptime": 12345,
   "timestamp": "2025-11-22T12:00:00.000Z"
 }
@@ -563,7 +563,7 @@ docker compose up -d
 | Tag          | Description                                   |
 | ------------ | --------------------------------------------- |
 | `latest`     | Latest stable release                         |
-| `v2.2.1`     | Specific version (recommended for production) |
+| `<version>`  | Specific version (recommended for production) |
 | `sha-XXXXXX` | Commit SHA for reproducible builds            |
 
 ## Next Steps
