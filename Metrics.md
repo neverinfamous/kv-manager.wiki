@@ -1,6 +1,6 @@
 # Metrics
 
-The Metrics Dashboard provides analytics and performance insights for your Cloudflare KV namespaces, powered by Cloudflare's GraphQL Analytics API. It features a tabbed interface with **Operations** and **Storage** views.
+Drive data-backed decisions with our comprehensive Metrics Dashboard. Gain real-time analytics and actionable performance insights for your Cloudflare KV namespaces, seamlessly powered by Cloudflare's GraphQL Analytics API.
 
 ## Accessing Metrics
 
@@ -87,8 +87,8 @@ Fetch KV metrics for all namespaces or a specific namespace.
 {
   "summary": {
     "timeRange": "7d",
-    "startDate": "2026-01-01",
-    "endDate": "2026-01-08",
+    "startDate": "<YYYY-MM-DD>",
+    "endDate": "<YYYY-MM-DD>",
     "totalOperations": 15420,
     "operationsByType": {
       "read": 12000,
@@ -120,7 +120,7 @@ Fetch KV metrics for all namespaces or a specific namespace.
   ],
   "operationsSeries": [
     {
-      "date": "2026-01-08",
+      "date": "<YYYY-MM-DD>",
       "namespaceId": "abc123",
       "actionType": "read",
       "requests": 1500,
@@ -131,7 +131,7 @@ Fetch KV metrics for all namespaces or a specific namespace.
   ],
   "storageSeries": [
     {
-      "date": "2026-01-08",
+      "date": "<YYYY-MM-DD>",
       "namespaceId": "abc123",
       "keyCount": 5000,
       "byteCount": 40000000

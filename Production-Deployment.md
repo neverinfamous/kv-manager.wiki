@@ -1,6 +1,6 @@
 # Production Deployment
 
-This guide covers deploying KV Manager to Cloudflare Workers for production use.
+Unlock the full potential of KV Manager by deploying it to Cloudflare Workers. This guide walks you through the steps to achieve a highly available, globally distributed production environment with unparalleled performance.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ Edit `wrangler.toml` with your settings:
 ```toml
 name = "kv-manager"
 main = "worker/index.ts"
-compatibility_date = "2024-11-01"
+compatibility_date = "YYYY-MM-DD"
 
 [build]
 command = "npm run build"

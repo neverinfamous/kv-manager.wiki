@@ -1,6 +1,6 @@
 # Migration Guide
 
-This guide helps you migrate your KV Manager database to work with the latest version.
+Effortlessly transition your KV Manager database to the latest version. This comprehensive guide ensures a smooth, reliable upgrade path, keeping your deployment at the cutting edge of performance and functionality.
 
 ## Automated In-App Migrations (Recommended)
 
@@ -18,7 +18,7 @@ The automated system:
 
 ## Do I Need to Migrate?
 
-If you deployed KV Manager **before November 22, 2025**, you may need to run migrations. The in-app upgrade banner will automatically detect this.
+If you deployed KV Manager **from an older deployment**, you may need to run migrations. The in-app upgrade banner will automatically detect this.
 
 If you're installing KV Manager for the first time, **no migration is needed** - just use the main `schema.sql`.
 
@@ -211,6 +211,8 @@ This includes all migrations already.
 | 3 | webhooks | External observability notifications |
 | 4 | namespace_colors | Visual namespace organization |
 | 5 | key_colors | Visual key organization |
+
+*Note: This table reflects the core initial migrations. Additional migrations may be applied automatically.*
 
 ## Need Help?
 

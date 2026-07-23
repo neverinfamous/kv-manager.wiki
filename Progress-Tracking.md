@@ -1,6 +1,6 @@
 # Progress Tracking
 
-Complete guide to how KV Manager tracks and reports bulk operation progress in real-time.
+Gain crystal-clear visibility into your bulk operations. KV Manager's advanced real-time progress tracking ensures you are always informed, providing precise, up-to-the-second updates on your most intensive tasks.
 
 ## Overview
 
@@ -167,7 +167,7 @@ Each poll returns:
     "error_count": 2,
     "current_key": "user:250",
     "percentage": 25,
-    "started_at": "2025-11-22T10:00:00.000Z",
+    "started_at": "YYYY-MM-DDTHH:MM:SS.000Z",
     "completed_at": null
   }
 }
@@ -251,7 +251,7 @@ Jobs log events at key milestones:
 ```json
 {
   "event_type": "started",
-  "timestamp": "2025-11-22T10:00:00Z",
+  "timestamp": "YYYY-MM-DDTHH:MM:SSZ",
   "metadata": {
     "total_keys": 1000
   }
@@ -262,7 +262,7 @@ Jobs log events at key milestones:
 ```json
 {
   "event_type": "progress_25",
-  "timestamp": "2025-11-22T10:05:00Z",
+  "timestamp": "YYYY-MM-DDTHH:MM:SSZ",
   "metadata": {
     "processed": 250,
     "total": 1000,
@@ -275,7 +275,7 @@ Jobs log events at key milestones:
 ```json
 {
   "event_type": "progress_50",
-  "timestamp": "2025-11-22T10:10:00Z",
+  "timestamp": "YYYY-MM-DDTHH:MM:SSZ",
   "metadata": {
     "processed": 500,
     "total": 1000,
@@ -288,7 +288,7 @@ Jobs log events at key milestones:
 ```json
 {
   "event_type": "progress_75",
-  "timestamp": "2025-11-22T10:15:00Z",
+  "timestamp": "YYYY-MM-DDTHH:MM:SSZ",
   "metadata": {
     "processed": 750,
     "total": 1000,
@@ -301,7 +301,7 @@ Jobs log events at key milestones:
 ```json
 {
   "event_type": "completed",
-  "timestamp": "2025-11-22T10:20:00Z",
+  "timestamp": "YYYY-MM-DDTHH:MM:SSZ",
   "metadata": {
     "processed": 1000,
     "total": 1000,
@@ -487,7 +487,7 @@ GET /api/jobs/:jobId
     "error_count": 2,
     "current_key": "user:500",
     "percentage": 50,
-    "started_at": "2025-11-22T10:00:00.000Z",
+    "started_at": "YYYY-MM-DDTHH:MM:SS.000Z",
     "completed_at": null
   }
 }
@@ -506,12 +506,12 @@ GET /api/jobs/:jobId/events
   "data": [
     {
       "event_type": "started",
-      "timestamp": "2025-11-22T10:00:00.000Z",
+      "timestamp": "YYYY-MM-DDTHH:MM:SS.000Z",
       "metadata": {"total_keys": 1000}
     },
     {
       "event_type": "progress_25",
-      "timestamp": "2025-11-22T10:05:00.000Z",
+      "timestamp": "YYYY-MM-DDTHH:MM:SS.000Z",
       "metadata": {"processed": 250}
     }
   ]

@@ -1,6 +1,6 @@
 # Import and Export
 
-Complete guide to importing and exporting KV data with metadata, tags, and TTLs.
+Seamlessly move your data with our powerful import and export capabilities. This guide empowers you to effortlessly transfer KV data, preserving all critical metadata, tags, and TTLs.
 
 ## Overview
 
@@ -90,7 +90,7 @@ GET /api/jobs/:jobId/download
     "name": "user:123",
     "value": "{\"name\":\"John Doe\"}",
     "ttl": 3600,
-    "expiration": 1732291200,
+    "expiration": <unix_timestamp>,
     "metadata": {
       "type": "user",
       "version": "1.0"
@@ -207,7 +207,7 @@ Monitor real-time progress:
 ```json
 {
   "ttl": 3600,                        // Optional: Seconds (min 60)
-  "expiration": 1732291200,           // Optional: Unix timestamp
+  "expiration": <unix_timestamp>,           // Optional: Unix timestamp
   "expiration_ttl": 3600,             // Alternative to ttl
   "metadata": {...},                  // Optional: KV native (max 1024 bytes)
   "custom_metadata": {...},           // Optional: D1 custom (unlimited)
@@ -469,7 +469,7 @@ Add metadata during import:
 {
   "name":"key1",
   "value":"val1",
-  "metadata":{"source":"migration","date":"2025-11-22"},
+  "metadata":{"source":"migration","date":"<YYYY-MM-DD>"},
   "tags":["imported","production"]
 }
 ```

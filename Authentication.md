@@ -1,6 +1,6 @@
 # Authentication
 
-Complete guide to Cloudflare Access (Zero Trust) authentication in KV Manager.
+Protect your data with seamless, enterprise-grade Zero Trust security. KV Manager's Cloudflare Access integration delivers robust protection without sacrificing user experience.
 
 ## Overview
 
@@ -236,7 +236,7 @@ wrangler secret put POLICY_AUD
 ```toml
 name = "kv-manager"
 main = "worker/index.ts"
-compatibility_date = "2024-11-01"
+compatibility_date = "<YYYY-MM-DD>"
 
 # Your secrets are set via 'wrangler secret put'
 # Don't put them in wrangler.toml!

@@ -1,6 +1,6 @@
 # API Reference
 
-Complete API documentation for KV Manager endpoints.
+Unlock the full potential of your key-value storage with our comprehensive, high-performance API. Effortlessly integrate and scale your applications with KV Manager's robust endpoints.
 
 ## Base URL
 
@@ -252,8 +252,7 @@ POST /api/keys/:namespaceId/bulk-delete
   "success": true,
   "data": {
     "job_id": "job_abc123",
-    "status": "queued",
-    "ws_url": "wss://..." 
+    "status": "queued"
   }
 }
 ```
@@ -433,8 +432,7 @@ GET /api/export/:namespaceId?format=json
   "success": true,
   "data": {
     "job_id": "job_abc123",
-    "status": "queued",
-    "ws_url": "wss://..."
+    "status": "queued"
   }
 }
 ```
@@ -670,20 +668,17 @@ GET /api/audit/:namespaceId?limit=100&offset=0&operation=create
 ```json
 {
   "success": true,
-  "data": {
-    "logs": [
-      {
-        "id": 123,
-        "namespace_id": "...",
-        "key_name": "user:123",
-        "operation": "create",
-        "user_email": "user@example.com",
-        "timestamp": "2025-11-21T12:00:00.000Z",
-        "details": "Created key with TTL"
-      }
-    ],
-    "total": 1000
-  }
+  "result": [
+    {
+      "id": 123,
+      "namespace_id": "...",
+      "key_name": "user:123",
+      "operation": "create",
+      "user_email": "user@example.com",
+      "timestamp": "2025-11-21T12:00:00.000Z",
+      "details": "Created key with TTL"
+    }
+  ]
 }
 ```
 

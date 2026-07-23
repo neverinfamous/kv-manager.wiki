@@ -1,6 +1,6 @@
 # Docker Deployment
 
-Complete guide for deploying KV Manager with Docker, Docker Compose, and Kubernetes.
+Unlock flexible and robust hosting with our comprehensive guide to deploying KV Manager. Whether you prefer Docker, Docker Compose, or Kubernetes, get your environment up and running in minutes.
 
 ## Quick Start
 

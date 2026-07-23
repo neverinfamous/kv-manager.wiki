@@ -1,6 +1,6 @@
 # Webhooks
 
-KV Manager supports webhook notifications for key events and bulk operations. Configure webhooks to send HTTP POST requests to external services like Slack, Discord, or custom monitoring endpoints.
+KV Manager delivers robust webhook notifications for key lifecycle events and bulk operations, empowering you to build powerful event-driven architectures. Seamlessly configure webhooks to dispatch real-time HTTP POST requests to external systems like Slack, Discord, or your custom monitoring endpoints.
 
 ## Overview
 
@@ -134,7 +134,7 @@ All webhook payloads follow this structure:
 ```json
 {
   "event": "key_create",
-  "timestamp": "2025-12-01T12:00:00.000Z",
+  "timestamp": "YYYY-MM-DDTHH:MM:SS.000Z",
   "data": {
     "namespace_id": "abc-123",
     "key_name": "my-key",
@@ -204,10 +204,10 @@ CREATE TABLE IF NOT EXISTS webhooks (
 
 ## Migration
 
-For existing installations, run the consolidated migration which includes the webhooks table:
+For existing installations, run the specific migration to add the webhooks table:
 
 ```bash
-npx wrangler d1 execute YOUR_DATABASE_NAME --remote --file=worker/migrations/apply_all_migrations.sql
+npx wrangler d1 execute YOUR_DATABASE_NAME --remote --file=worker/migrations/add_webhooks.sql
 ```
 
 Replace `YOUR_DATABASE_NAME` with your actual D1 database name (e.g., `my-kv-metadata`).

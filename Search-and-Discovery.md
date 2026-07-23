@@ -1,6 +1,6 @@
 # Search and Discovery
 
-Complete guide to finding keys across namespaces in KV Manager.
+Master your data with this comprehensive guide to effortlessly discovering and pinpointing keys across namespaces in KV Manager, accelerating your search capabilities.
 
 ## Overview
 
@@ -76,7 +76,7 @@ Each result shows:
 To index keys created outside KV Manager:
 
 ```bash
-curl -X POST https://your-domain.com/api/admin/sync-keys/NAMESPACE_ID
+curl -X POST https://your-domain.com/api/admin/sync-keys/:namespaceId
 ```
 
 This creates D1 metadata entries for all keys in the namespace.

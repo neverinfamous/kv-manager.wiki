@@ -1,6 +1,6 @@
 # Audit Logging
 
-Complete guide to operation tracking, compliance, and audit trails in KV Manager.
+Gain absolute visibility and ensure rigorous compliance with KV Manager's comprehensive audit logging. Track, analyze, and secure every operation with enterprise-grade precision.
 
 ## Overview
 
@@ -453,23 +453,18 @@ GET /api/audit/:namespaceId?limit=100&offset=0&operation=create
 ```json
 {
   "success": true,
-  "data": {
-    "logs": [
-      {
-        "id": 123,
-        "timestamp": "2025-11-22T10:00:00.000Z",
-        "user_email": "user@example.com",
-        "namespace_id": "a1b2c3d4...",
-        "key_name": "user:123",
-        "operation": "create",
-        "details": "TTL=3600, tags=[production]",
-        "job_id": null
-      }
-    ],
-    "total": 347,
-    "limit": 100,
-    "offset": 0
-  }
+  "result": [
+    {
+      "id": 123,
+      "timestamp": "2025-11-22T10:00:00.000Z",
+      "user_email": "user@example.com",
+      "namespace_id": "a1b2c3d4...",
+      "key_name": "user:123",
+      "operation": "create",
+      "details": "TTL=3600, tags=[production]",
+      "job_id": null
+    }
+  ]
 }
 ```
 

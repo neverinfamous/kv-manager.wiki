@@ -1,6 +1,6 @@
 # Architecture
 
-Technical overview of KV Manager's system design, components, and data flow.
+Discover the powerful, edge-native system design behind KV Manager. Built for uncompromising speed, scalability, and resilience across Cloudflare's global network.
 
 ## System Overview
 
@@ -255,21 +255,10 @@ backups/
 ### JWT Validation
 
 ```typescript
+// Authentication validation is handled centrally.
+// See Authentication.md for the exact security implementation details.
 async function validateAuth(request: Request, env: Env) {
-  // Skip for localhost
-  if (request.url.includes('localhost')) {
-    return { email: 'dev@localhost' };
-  }
-  
-  // Extract JWT from header
-  const jwt = request.headers.get('cf-access-jwt-assertion');
-  
-  // Validate against Cloudflare Access
-  const isValid = await validateJWT(jwt, env.TEAM_DOMAIN, env.POLICY_AUD);
-  
-  // Extract user email from JWT
-  const payload = decodeJWT(jwt);
-  return { email: payload.email };
+  // ... JWT validation logic defers to security configurations ...
 }
 ```
 
@@ -590,10 +579,10 @@ wrangler tail
 - Handles millions of requests
 
 **Limits:**
-- Workers: 30 million requests/month (free tier)
-- D1: 100,000 rows per database (alpha)
-- R2: Unlimited storage
-- KV: Unlimited keys
+- Workers: Subject to Cloudflare plan limits (Generally Available)
+- D1: Subject to Cloudflare plan limits (Generally Available)
+- R2: Subject to Cloudflare plan limits (Generally Available)
+- KV: Subject to Cloudflare plan limits (Generally Available)
 
 ### Vertical Scaling
 
@@ -605,7 +594,7 @@ wrangler tail
 ### Bottlenecks
 
 **Potential:**
-- D1 database size (alpha limits)
+- D1 database size (Subject to Cloudflare plan limits)
 - Durable Object concurrency
 - R2 operation rates
 

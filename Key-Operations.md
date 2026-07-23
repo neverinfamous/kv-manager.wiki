@@ -1,6 +1,6 @@
 # Key Operations
 
-Complete guide to managing keys and values in Cloudflare Workers KV.
+Master your data with effortless key and value management. This comprehensive guide empowers you to seamlessly create, read, update, and delete entries in Cloudflare Workers KV to ensure peak application performance.
 
 ## Overview
 
@@ -152,7 +152,7 @@ Keys can automatically expire after a specified time.
 Keys with TTL show expiration timestamp in the list:
 - "Expires in 5 minutes"
 - "Expires in 2 hours"
-- "Expires on Nov 22, 2025 12:00 PM"
+- "Expires on <MMM DD, YYYY HH:MM AM/PM>"
 
 ### Removing TTL
 
@@ -340,7 +340,7 @@ Prefix keys with type or category:
 
 Include version in key names:
 - `config:v1`
-- `schema:2024-11-22`
+- `schema:<YYYY-MM-DD>`
 - `api:v2:endpoint`
 
 ### Avoid

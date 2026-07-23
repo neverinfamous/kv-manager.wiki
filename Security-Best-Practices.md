@@ -1,6 +1,6 @@
 # Security Best Practices
 
-Comprehensive guide to securing your KV Manager deployment.
+Safeguard your mission-critical data with our industry-leading security practices. Build with confidence knowing your KV Manager deployment is fortified against modern threats.
 
 ## Overview
 
@@ -66,6 +66,7 @@ Exclude:
 - Workers KV Storage → Edit
 - D1 → Edit
 - R2 → Edit (if using backups)
+- Account Analytics → Read (for KV metrics)
 
 **Token rotation:**
 - Rotate every 90 days
@@ -140,11 +141,10 @@ wrangler secret put API_KEY
 **Restrict origins:**
 ```typescript
 // worker/utils/cors.ts
-const allowedOrigins = [
-  'https://kv.yourdomain.com',  // Production
-  'https://staging-kv.yourdomain.com',  // Staging
-  // Don't allow '*' wildcard!
-];
+// Configure origins dynamically via environment variables
+const allowedOrigins = env.ALLOWED_ORIGINS 
+  ? env.ALLOWED_ORIGINS.split(',')
+  : ['https://kv.yourdomain.com']; // Fallback
 ```
 
 **Review regularly:**
@@ -329,7 +329,7 @@ Include:
 **Export and archive:**
 ```bash
 # Monthly audit log export
-curl https://kv.yourdomain.com/api/audit/export > audit-2025-11.csv
+curl https://kv.yourdomain.com/api/audit/export > audit-YYYY-MM.csv
 
 # Store securely (encrypted, access-controlled)
 ```

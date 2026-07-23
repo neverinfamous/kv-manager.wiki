@@ -1,6 +1,6 @@
 # R2 Backup and Restore
 
-Complete guide to cloud-native backups using Cloudflare R2 storage.
+Safeguard your data effortlessly with this definitive guide to seamless, cloud-native backups and rapid restoration using Cloudflare R2 storage.
 
 ## Overview
 
@@ -270,7 +270,7 @@ backups/a1b2c3d4e5f6g7h8/1732233600000.json
 **Via API:**
 ```bash
 # Backup specific namespace
-curl -X POST https://your-domain.com/api/r2-backup/NAMESPACE_ID?format=json
+curl -X POST https://your-domain.com/api/r2-backup/:namespaceId?format=json
 
 # Returns job_id for tracking
 ```
@@ -278,7 +278,7 @@ curl -X POST https://your-domain.com/api/r2-backup/NAMESPACE_ID?format=json
 **Schedule with cron:**
 ```bash
 # Daily backup at 2 AM
-0 2 * * * curl -X POST https://your-domain.com/api/r2-backup/NAMESPACE_ID
+0 2 * * * curl -X POST https://your-domain.com/api/r2-backup/:namespaceId
 ```
 
 **Via CI/CD:**

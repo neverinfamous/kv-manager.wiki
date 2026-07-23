@@ -1,6 +1,6 @@
 # Metadata and Tags
 
-Complete guide to KV Manager's dual metadata system and tagging capabilities.
+Unlock the full potential of your data with KV Manager's powerful dual metadata system and dynamic tagging capabilities. This guide will show you how to organize, search, and manage your data context with ease.
 
 ## Overview
 
@@ -37,7 +37,7 @@ Use KV Native Metadata for:
   "type": "user",
   "version": "1.0",
   "cached": true,
-  "lastModified": "2025-11-22T12:00:00Z"
+  "lastModified": "<YYYY-MM-DDTHH:MM:SSZ>"
 }
 ```
 
@@ -121,7 +121,7 @@ Use D1 Custom Metadata for:
   },
   "permissions": ["read", "write", "admin"],
   "activity": {
-    "lastLogin": "2025-11-22T12:00:00Z",
+    "lastLogin": "<YYYY-MM-DDTHH:MM:SSZ>",
     "loginCount": 42
   }
 }
@@ -439,7 +439,7 @@ This creates D1 entries for all keys in the namespace, enabling search and tags.
   "metadata": {
     "type": "cache",
     "endpoint": "/api/users",
-    "cached_at": "2025-11-22T12:00:00Z"
+    "cached_at": "<YYYY-MM-DDTHH:MM:SSZ>"
   },
   
   // Tags

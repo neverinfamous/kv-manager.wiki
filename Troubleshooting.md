@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Common issues and solutions for KV Manager.
+Quickly resolve issues and minimize downtime with our comprehensive troubleshooting guide. Keep your KV Manager deployment running smoothly with these proven solutions.
 
 ## Table of Contents
 
@@ -31,7 +31,7 @@ npm install -g wrangler
 
 **Error:** `Node version too old`
 
-**Solution:** Update to Node.js 18 or higher:
+**Solution:** Update to Node.js 24+:
 
 ```bash
 node --version  # Check current version
@@ -181,13 +181,14 @@ Look for error stack traces.
 **Solution:** Initialize the database:
 
 **Development:**
+We advise running the provided migration scripts to initialize or upgrade the database properly, rather than relying solely on `schema.sql`:
 ```bash
-npx wrangler d1 execute kv-manager-metadata-dev --local --file=worker/schema.sql
+npx wrangler d1 migrations apply kv-manager-metadata-dev --local
 ```
 
 **Production:**
 ```bash
-wrangler d1 execute kv-manager-metadata --remote --file=worker/schema.sql
+npx wrangler d1 migrations apply kv-manager-metadata --remote
 ```
 
 ### D1 Binding Error

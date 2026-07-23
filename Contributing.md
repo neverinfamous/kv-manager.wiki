@@ -1,6 +1,6 @@
 # Contributing
 
-Guide to contributing to KV Manager development.
+Become a part of the KV Manager revolution! This guide outlines how you can contribute to shaping the future of edge-native key-value management. Your expertise and enhancements are highly valued.
 
 ## Welcome!
 
@@ -49,9 +49,9 @@ Export completes successfully
 Job fails with "Memory exceeded" error
 
 **Environment**
-- Browser: Chrome 120
-- OS: macOS 14.1
-- KV Manager: v2.2.1
+- Browser: Chrome <Version>
+- OS: <Your OS>
+- KV Manager: <Version>
 ```
 
 ### Suggest Features

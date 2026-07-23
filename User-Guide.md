@@ -1,6 +1,6 @@
 # User Guide
 
-Complete guide to using KV Manager for daily operations.
+Maximize your productivity with KV Manager. This complete guide provides everything you need to master daily operations and unlock the full potential of your data management workflow.
 
 ## Table of Contents
 

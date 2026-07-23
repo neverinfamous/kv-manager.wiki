@@ -1,6 +1,6 @@
 # Database Schema
 
-Complete reference for KV Manager's D1 (SQLite) database schema.
+Explore the meticulously designed architecture of KV Manager's D1 (SQLite) database. Our robust schema ensures high-performance metadata storage, comprehensive audit logging, and reliable bulk job tracking at edge scale.
 
 ## Overview
 
@@ -485,10 +485,6 @@ Several columns store JSON data:
 
 ## Schema Versioning
 
-### Current Version
-
-Schema version: `v2.2.1`
-
 ### Migrations
 
 Migration scripts in `worker/migrations/`:
@@ -507,13 +503,13 @@ See **[[Migration Guide]]** for details.
 
 ## Database Limits
 
-### D1 Alpha Limits (as of Nov 2025)
+### D1 Limits
 
-- **Database size:** 1 GB
+- **Database size:** Up to 10 GB (Paid Plan) / 500 MB (Free Plan)
 - **Rows per table:** No limit
 - **Query timeout:** 30 seconds
-- **Concurrent queries:** 10 per database
-- **Queries per second:** 100
+- **Concurrent queries:** High concurrency limits
+- **Queries per second:** Scales automatically
 
 See [Cloudflare D1 documentation](https://developers.cloudflare.com/d1/platform/limits/) for current limits.
 

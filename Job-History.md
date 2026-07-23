@@ -1,6 +1,6 @@
 # Job History
 
-Complete guide to viewing, filtering, and managing bulk operation history in KV Manager.
+Take full control of your bulk operations with comprehensive tracking. This guide shows you how to easily view, filter, and manage your job history to maintain optimal visibility over your data workflows.
 
 ## Overview
 
@@ -300,8 +300,8 @@ Each job stores comprehensive metadata:
   "error_count": 2,
   "current_key": "user:999",
   "percentage": 100,
-  "started_at": "2025-11-22T10:00:00.000Z",
-  "completed_at": "2025-11-22T10:20:00.000Z",
+  "started_at": "<YYYY-MM-DDTHH:MM:SS.000Z>",
+  "completed_at": "<YYYY-MM-DDTHH:MM:SS.000Z>",
   "metadata": {
     "format": "json",
     "collision": "overwrite"
@@ -443,12 +443,12 @@ GET /api/jobs/:jobId/events
   "data": [
     {
       "event_type": "started",
-      "timestamp": "2025-11-22T10:00:00.000Z",
+      "timestamp": "<YYYY-MM-DDTHH:MM:SS.000Z>",
       "metadata": {}
     },
     {
       "event_type": "progress_25",
-      "timestamp": "2025-11-22T10:05:00.000Z",
+      "timestamp": "<YYYY-MM-DDTHH:MM:SS.000Z>",
       "metadata": {
         "processed": 250,
         "total": 1000

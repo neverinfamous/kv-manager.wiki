@@ -1,12 +1,12 @@
 # KV Manager Wiki
 
-Welcome to the **KV Manager** documentation! This wiki provides comprehensive guides for installation, deployment, usage, and troubleshooting.
+Welcome to the **KV Manager** documentation! This wiki empowers you with comprehensive, easy-to-follow guides for seamless installation, scalable deployment, advanced usage, and rapid troubleshooting, unlocking the full potential of your KV management.
 
 ## 🎯 Quick Links
 
 - **[Try the Live Demo](https://kv.adamic.tech/)** - See KV Manager in action
 - **[GitHub Repository](https://github.com/neverinfamous/kv-manager)**
-- **[v1.0.0 Release Article](https://adamic.tech/articles/kv-manager)**
+- **[Release Announcement Article](https://adamic.tech/articles/kv-manager)**
 
 ## 📖 Documentation
 
