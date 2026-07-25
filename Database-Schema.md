@@ -328,6 +328,41 @@ INSERT INTO namespace_metadata VALUES (
 );
 ```
 
+### monitoring_thresholds
+
+These tables deliver robust, automated oversight of your KV namespaces by defining metrics and trigger conditions.
+
+```sql
+CREATE TABLE monitoring_thresholds (
+  id TEXT PRIMARY KEY,
+  namespace_id TEXT NOT NULL,
+  metric TEXT NOT NULL,
+  operator TEXT NOT NULL,
+  value INTEGER NOT NULL,
+  severity TEXT NOT NULL,
+  enabled INTEGER DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_monitoring_thresholds_namespace ON monitoring_thresholds(namespace_id);
+```
+
+### monitoring_state
+
+Tracks the active alerts and state of each defined threshold to deliver robust, automated oversight.
+
+```sql
+CREATE TABLE monitoring_state (
+  threshold_id TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  last_triggered_at TEXT,
+  resolved_at TEXT,
+  current_value INTEGER,
+  FOREIGN KEY (threshold_id) REFERENCES monitoring_thresholds(id)
+);
+```
+
 ## Relationships
 
 ```

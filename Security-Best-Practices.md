@@ -298,6 +298,9 @@ Include:
 - Large bulk operations
 - Database size growth
 
+**Scheduled Threshold Monitoring:**
+Configure background cron jobs to monitor thresholds automatically. Proactively detect abnormal error rates, unusual operation volumes, or unexpected data growth by tying threshold breaches directly to your incident response webhooks.
+
 **Set up alerts:**
 ```yaml
 # Example alert rules

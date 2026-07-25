@@ -129,6 +129,14 @@ Audit logging provides comprehensive tracking of all operations performed in KV 
 - User email
 - Timestamp
 
+### Threshold Operations
+
+**Create / Update / Delete Threshold:**
+- Threshold ID and configuration
+- User email
+- Timestamp
+- Action (create, update, delete)
+
 ## Accessing Audit Logs
 
 ### Namespace Audit Log
@@ -433,6 +441,9 @@ Standard operation type values:
 - `namespace_create` - Namespace created
 - `namespace_rename` - Namespace renamed
 - `namespace_delete` - Namespace deleted
+- `threshold_create` - Threshold created
+- `threshold_update` - Threshold updated
+- `threshold_delete` - Threshold deleted
 
 ## API Reference
 

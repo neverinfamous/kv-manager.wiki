@@ -20,6 +20,7 @@
 - [[Health Dashboard]]
 - [[Audit Logging]]
 - [[Webhooks]]
+- [[Threshold Monitoring]]
 
 **Technical**
 - [[Architecture]]

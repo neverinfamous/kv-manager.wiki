@@ -13,6 +13,7 @@ A 0-100 score calculated based on:
 | Issue | Penalty |
 |-------|---------|
 | Failed jobs in last 24h | -25 |
+| Active threshold breaches | -15 |
 | Orphaned metadata (>10%) | -15 |
 | Low namespace colors (<50%) | -10 |
 | Low backup coverage (<50%) | -10 |
@@ -45,6 +46,9 @@ Red banner appears when jobs have failed in the last 24 hours. Lists recent fail
 - Job ID (truncated)
 - Error count
 - Completion timestamp
+
+### Threshold Breaches
+The dashboard provides **proactive, automated insights** into your system's health. If any namespace exceeds its configured limits for storage, latency, or operation rates, a red alert banner will display the active threshold breaches.
 
 ### Low Metadata Coverage
 Yellow warning for namespaces with few or no tracked keys. Encourages adding D1 metadata for search and tagging features.

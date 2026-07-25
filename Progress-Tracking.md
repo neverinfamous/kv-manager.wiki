@@ -523,9 +523,12 @@ GET /api/jobs/:jobId/events
 ### Planned Features
 
 - **Push notifications** - Mobile/desktop notifications
-- **Webhook callbacks** - API event notifications
 - **Batch polling** - Check multiple jobs in one request
 - **Progress streaming** - Server-sent events (SSE)
+
+### Actively Supported
+
+- **Webhook callbacks** - Webhooks are now actively supported for background jobs and scheduled threshold monitoring alerts.
 
 ### Why Not Now
 

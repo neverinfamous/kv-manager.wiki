@@ -468,6 +468,19 @@ docker run -d \
   writenotenow/kv-manager:latest
 ```
 
+## Scheduled Tasks
+
+**Maintaining continuous oversight** of your KV namespaces is simple. To enable scheduled threshold monitoring and other background tasks in a Docker environment, trigger the internal scheduled endpoint using an external cron daemon.
+
+Add a cron job to make an HTTP request to your KV Manager instance:
+
+```bash
+# Example: Run every minute
+* * * * * curl -s "http://localhost:8787/__scheduled?cron=0+*+*+*+*" > /dev/null
+```
+
+This triggers the proactive problem detection routines on your defined schedule.
+
 ## Troubleshooting
 
 See **[[Troubleshooting]]** for complete troubleshooting guide.

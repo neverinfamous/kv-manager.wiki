@@ -14,6 +14,7 @@ Maximize your productivity with KV Manager. This complete guide provides everyth
 - [Job History](#job-history)
 - [Audit Logs](#audit-logs)
 - [Theme Settings](#theme-settings)
+- [Scheduled Threshold Monitoring](#scheduled-threshold-monitoring)
 
 ## Navigation
 
@@ -418,6 +419,14 @@ Click the theme toggle in the navigation bar:
 ### Theme Persistence
 
 Theme preference is saved in browser localStorage and persists across sessions.
+
+## Scheduled Threshold Monitoring
+
+KV Manager includes a scheduled threshold monitoring system to provide **proactive problem detection**. Instead of waiting for users to report issues or manually checking metrics, you can configure thresholds that automatically notify you when limits are exceeded.
+
+- **Proactive detection**: Automatically checks namespace health and performance metrics on a schedule.
+- **Alerts and Webhooks**: Triggers configurable webhooks to notify your team before problems impact users.
+- **Configurable Limits**: Set distinct thresholds for storage size, operation rates, and latency per namespace.
 
 ## Tips and Best Practices
 

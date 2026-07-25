@@ -81,6 +81,16 @@ KV Manager includes a full-featured webhook management interface accessible from
 | `error_warning` | Warning logged |
 | `error_info` | Info logged |
 
+### Monitoring Events
+
+| Event | Trigger |
+|-------|---------|
+| `threshold.storage_usage` | Storage usage threshold exceeded |
+| `threshold.operation_rate` | Operation rate threshold exceeded |
+| `threshold.operation_latency` | Operation latency threshold exceeded |
+| `threshold.resolved` | Previously exceeded threshold has resolved |
+| `analytics.unavailable` | Analytics data is temporarily unavailable |
+
 ## Configuration
 
 ### Using the API

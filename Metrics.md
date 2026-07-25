@@ -62,6 +62,15 @@ Select a specific namespace or choose "All Namespaces" for account-wide metrics.
 
 > **Note:** Cloudflare's GraphQL Analytics API retains KV metrics for up to 31 days.
 
+## Scheduled Threshold Monitoring
+
+KV Manager facilitates a transition from **passive observation to proactive system management**. You can configure automated, scheduled checks that monitor metrics against your defined limits. 
+
+- Configure thresholds directly in the UI for storage bytes, operation rates, and P99 latency.
+- Trigger webhook alerts automatically when limits are exceeded, ensuring you never miss a critical performance degradation.
+
+See the Namespace configuration for how to link this to your monitoring workflows.
+
 ## Caching & Refresh
 
 - Metrics data is cached for **2 minutes** to reduce API calls

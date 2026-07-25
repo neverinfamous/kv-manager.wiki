@@ -399,6 +399,19 @@ curl https://your-domain.com/api/jobs/{jobId}
 
 **Solution:** Check Job History for details. If stuck >10 minutes, operation may have failed silently - check worker logs.
 
+## Scheduled Threshold Monitoring Issues
+
+### Threshold Webhooks Not Firing
+
+**Symptom:** Metric clearly exceeds threshold but no webhook is received.
+
+**Causes:**
+- Misconfigured trigger condition (e.g., wrong metric name)
+- Webhook URL is unreachable or returning 4xx/5xx errors
+- Cron trigger for monitoring job is failing or paused
+
+**Solution:** Check worker logs for scheduled event errors and verify your webhook endpoint is accessible from Cloudflare's network.
+
 ## Docker Issues
 
 ### Container Won't Start

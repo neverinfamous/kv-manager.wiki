@@ -745,6 +745,94 @@ GET /api/backup/:namespaceId/:keyName/check
 }
 ```
 
+### Monitoring Thresholds
+
+#### List Thresholds
+
+```http
+GET /api/thresholds
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "thr_123",
+      "namespace_id": "a1b2c3d4e5f6g7h8",
+      "metric": "key_count",
+      "operator": "gt",
+      "value": 10000,
+      "severity": "warning",
+      "enabled": 1
+    }
+  ]
+}
+```
+
+#### Create Threshold
+
+```http
+POST /api/thresholds
+```
+
+**Body:**
+```json
+{
+  "namespace_id": "a1b2c3d4e5f6g7h8",
+  "metric": "key_count",
+  "operator": "gt",
+  "value": 10000,
+  "severity": "warning",
+  "enabled": 1
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "thr_abc123"
+  }
+}
+```
+
+#### Update Threshold
+
+```http
+PUT /api/thresholds/:id
+```
+
+**Body:**
+```json
+{
+  "value": 15000,
+  "severity": "critical"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true
+}
+```
+
+#### Delete Threshold
+
+```http
+DELETE /api/thresholds/:id
+```
+
+**Response:**
+```json
+{
+  "success": true
+}
+```
+
 ## Rate Limits
 
 - **Bulk Operations:** Processed in batches of 10,000 keys

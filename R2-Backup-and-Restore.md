@@ -415,6 +415,8 @@ wrangler r2 object put kv-manager-backups backups/ns/timestamp.json --file my-ba
 
 ## Error Handling
 
+*Note: All backup and restore failures automatically trigger webhook notifications if webhooks are configured for the `job_failed` event.*
+
 ### Backup Errors
 
 **Common issues:**

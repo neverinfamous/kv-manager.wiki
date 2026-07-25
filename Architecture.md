@@ -168,6 +168,8 @@ worker/
 - `bulk_jobs` - Job tracking
 - `job_audit_events` - Job lifecycle events
 - `namespace_metadata` - Namespace stats
+- `monitoring_thresholds` - Alert thresholds
+- `monitoring_state` - Current alert states
 
 **Characteristics:**
 - Relational data

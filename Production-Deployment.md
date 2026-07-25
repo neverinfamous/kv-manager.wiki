@@ -44,6 +44,9 @@ bindings = [
   { name = "BULK_JOB_ORCHESTRATOR", class_name = "BulkJobOrchestrator" }
 ]
 
+[triggers]
+crons = ["0 * * * *"]
+
 [[migrations]]
 tag = "v1"
 new_classes = ["BulkJobOrchestrator"]

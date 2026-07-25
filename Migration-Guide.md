@@ -1,6 +1,6 @@
 # Migration Guide
 
-Effortlessly transition your KV Manager database to the latest version. This comprehensive guide ensures a smooth, reliable upgrade path, keeping your deployment at the cutting edge of performance and functionality.
+Effortlessly transition your KV Manager database to the latest version. This comprehensive guide ensures a smooth, reliable upgrade path, keeping your deployment at the cutting edge of performance and functionality. Upgrading to the latest version unlocks proactive observability and automated alerting capabilities.
 
 ## Automated In-App Migrations (Recommended)
 
@@ -55,6 +55,14 @@ Adds the `namespace_colors` table for visual namespace organization with color t
 ### Version 5: Key Colors
 
 Adds the `key_colors` table for visual key organization with color tags.
+
+### Version 6: Webhooks Add Name
+
+Adds the `name` column to the `webhooks` table to better identify configured webhooks.
+
+### Version 7: Monitoring Tables
+
+Adds monitoring tables to unlock proactive observability and automated alerting capabilities.
 
 ---
 
@@ -211,6 +219,8 @@ This includes all migrations already.
 | 3 | webhooks | External observability notifications |
 | 4 | namespace_colors | Visual namespace organization |
 | 5 | key_colors | Visual key organization |
+| 6 | webhooks_add_name | Add name column to webhooks |
+| 7 | monitoring_tables | Proactive observability and automated alerting capabilities |
 
 *Note: This table reflects the core initial migrations. Additional migrations may be applied automatically.*
 

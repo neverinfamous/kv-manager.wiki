@@ -70,6 +70,13 @@ Click on a namespace card to view detailed statistics:
 - Last accessed timestamp
 - Storage usage (approximate)
 
+### Threshold Monitoring
+
+You can configure automated alerts per namespace by setting limits on key metrics. When scheduled checks run, if the limits are breached, webhooks are triggered to notify your team. Configurable limits include:
+- **Storage Bytes**: Maximum allowed storage size before an alert is fired.
+- **Operation Rate**: Threshold for read/write requests over a given period.
+- **P99 Latency**: Maximum acceptable latency for the 99th percentile of operations.
+
 ## Renaming a Namespace
 
 **Steps:**

@@ -58,7 +58,14 @@ This creates the D1 database with the following tables:
 - `audit_log` - Operation tracking
 - `bulk_jobs` - Job progress tracking
 - `job_audit_events` - Job lifecycle events
-- `namespace_metadata` - Namespace statistics
+- `namespaces` - Namespace statistics
+- `webhooks` - Webhook configurations
+- `namespace_colors` - UI color preferences for namespaces
+- `key_colors` - UI color preferences for keys
+- `monitoring_thresholds` - Alert thresholds
+- `monitoring_state` - Current alert states
+
+These lay the foundation for enterprise-grade observability and proactive automated alerts.
 
 ### 5. (Optional) Create R2 Bucket
 
@@ -130,7 +137,7 @@ List tables:
 npx wrangler d1 execute kv-manager-metadata-dev --local --command="SELECT name FROM sqlite_master WHERE type='table'"
 ```
 
-You should see: `key_metadata`, `audit_log`, `bulk_jobs`, `job_audit_events`, `namespace_metadata`
+You should see: `key_metadata`, `audit_log`, `bulk_jobs`, `job_audit_events`, `namespaces`, `webhooks`, `namespace_colors`, `key_colors`, `monitoring_thresholds`, `monitoring_state`
 
 ## Troubleshooting
 
