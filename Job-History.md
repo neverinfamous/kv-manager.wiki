@@ -319,6 +319,8 @@ After any bulk operation completes, click **View History** button in the progres
 
 Audit log entries link to associated jobs. Click job ID in audit log to view in Job History.
 
+> **Note:** Scheduled threshold monitoring events are tracked exclusively in the Audit Log, not in Job History, as they are automated system checks rather than user-initiated operations.
+
 ### From API
 
 Get job history programmatically:

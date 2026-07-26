@@ -83,6 +83,8 @@ KV Manager includes a full-featured webhook management interface accessible from
 
 ### Monitoring Events
 
+Note: Monitoring event webhook payloads are evaluated and dispatched asynchronously by an hourly cron job.
+
 | Event | Trigger |
 |-------|---------|
 | `threshold.storage_usage` | Storage usage threshold exceeded |

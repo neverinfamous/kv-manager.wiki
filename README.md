@@ -31,6 +31,10 @@ git push origin master
 - **API-Reference.md** - REST API documentation
 - **Migration-Guide.md** - Database migration guide
 - **Troubleshooting.md** - Common issues and solutions
+- **Threshold-Monitoring.md** - Scheduled threshold monitoring guide
+- **Health-Dashboard.md** - Operational health monitoring
+- **Webhooks.md** - Webhook event notifications
+- **Audit-Logging.md** - Security and operational audit trails
 
 ## Contributing
 

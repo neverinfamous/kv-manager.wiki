@@ -1,6 +1,6 @@
 # Docker Deployment
 
-Unlock flexible and robust hosting with our comprehensive guide to deploying KV Manager. Whether you prefer Docker, Docker Compose, or Kubernetes, get your environment up and running in minutes.
+This guide provides instructions for deploying KV Manager using Docker, Docker Compose, or Kubernetes.
 
 ## Quick Start
 
@@ -470,16 +470,14 @@ docker run -d \
 
 ## Scheduled Tasks
 
-**Maintaining continuous oversight** of your KV namespaces is simple. To enable scheduled threshold monitoring and other background tasks in a Docker environment, trigger the internal scheduled endpoint using an external cron daemon.
+To enable scheduled threshold monitoring (which polls Cloudflare Analytics) and other background tasks in a Docker environment, trigger the internal scheduled endpoint using an external cron daemon.
 
 Add a cron job to make an HTTP request to your KV Manager instance:
 
 ```bash
-# Example: Run every minute
-* * * * * curl -s "http://localhost:8787/__scheduled?cron=0+*+*+*+*" > /dev/null
+# Example: Run every hour
+0 * * * * curl -s "http://localhost:8787/__scheduled?cron=0+*+*+*+*" > /dev/null
 ```
-
-This triggers the proactive problem detection routines on your defined schedule.
 
 ## Troubleshooting
 

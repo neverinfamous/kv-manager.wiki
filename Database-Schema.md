@@ -1,6 +1,6 @@
 # Database Schema
 
-Explore the meticulously designed architecture of KV Manager's D1 (SQLite) database. Our robust schema ensures high-performance metadata storage, comprehensive audit logging, and reliable bulk job tracking at edge scale.
+This document outlines the architecture of KV Manager's D1 (SQLite) database. The schema is designed for metadata storage, audit logging, and bulk job tracking.
 
 ## Overview
 
@@ -133,6 +133,9 @@ INSERT INTO audit_log VALUES (
 - `namespace_create` - Namespace created
 - `namespace_rename` - Namespace renamed
 - `namespace_delete` - Namespace deleted
+- `threshold_create` - Threshold created
+- `threshold_update` - Threshold updated
+- `threshold_delete` - Threshold deleted
 
 ### bulk_jobs
 
@@ -330,7 +333,7 @@ INSERT INTO namespace_metadata VALUES (
 
 ### monitoring_thresholds
 
-These tables deliver robust, automated oversight of your KV namespaces by defining metrics and trigger conditions.
+Defines metrics and trigger conditions for namespace monitoring.
 
 ```sql
 CREATE TABLE monitoring_thresholds (
@@ -348,9 +351,37 @@ CREATE TABLE monitoring_thresholds (
 CREATE INDEX idx_monitoring_thresholds_namespace ON monitoring_thresholds(namespace_id);
 ```
 
+**Columns:**
+
+- `id` - Unique threshold identifier
+- `namespace_id` - Target namespace
+- `metric` - Metric to monitor (e.g., storage, read_latency)
+- `operator` - Comparison operator (>, <, ==)
+- `value` - Threshold value
+- `severity` - Alert severity (info, warning, critical)
+- `enabled` - Boolean toggle (1 or 0)
+- `created_at` - Creation timestamp
+- `updated_at` - Last update timestamp
+
+**Example Row:**
+
+```sql
+INSERT INTO monitoring_thresholds VALUES (
+  'thresh_abc123',
+  'a1b2c3d4e5f6g7h8',
+  'read_latency',
+  '>',
+  1000,
+  'critical',
+  1,
+  '2025-11-22T10:00:00.000Z',
+  '2025-11-22T10:00:00.000Z'
+);
+```
+
 ### monitoring_state
 
-Tracks the active alerts and state of each defined threshold to deliver robust, automated oversight.
+Tracks the active alerts and state of each defined threshold.
 
 ```sql
 CREATE TABLE monitoring_state (
@@ -360,6 +391,26 @@ CREATE TABLE monitoring_state (
   resolved_at TEXT,
   current_value INTEGER,
   FOREIGN KEY (threshold_id) REFERENCES monitoring_thresholds(id)
+);
+```
+
+**Columns:**
+
+- `threshold_id` - Foreign key to monitoring_thresholds
+- `status` - Current status (ok, triggered, resolved)
+- `last_triggered_at` - Timestamp of last breach
+- `resolved_at` - Timestamp of resolution
+- `current_value` - Most recent metric value
+
+**Example Row:**
+
+```sql
+INSERT INTO monitoring_state VALUES (
+  'thresh_abc123',
+  'triggered',
+  '2025-11-22T10:05:00.000Z',
+  NULL,
+  1250
 );
 ```
 

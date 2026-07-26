@@ -1,6 +1,6 @@
 # Import and Export
 
-Seamlessly move your data with our powerful import and export capabilities. This guide empowers you to effortlessly transfer KV data, preserving all critical metadata, tags, and TTLs.
+This guide covers how to transfer KV data, including metadata, tags, and TTLs, using import and export capabilities.
 
 ## Overview
 

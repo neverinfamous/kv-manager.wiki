@@ -422,11 +422,12 @@ Theme preference is saved in browser localStorage and persists across sessions.
 
 ## Scheduled Threshold Monitoring
 
-KV Manager includes a scheduled threshold monitoring system to provide **proactive problem detection**. Instead of waiting for users to report issues or manually checking metrics, you can configure thresholds that automatically notify you when limits are exceeded.
+KV Manager includes an enterprise-grade scheduled threshold monitoring system to ensure **uncompromising reliability and proactive problem detection**. Instead of waiting for users to report issues or manually checking metrics, you can configure thresholds that automatically notify you the moment anomalies are detected.
 
-- **Proactive detection**: Automatically checks namespace health and performance metrics on a schedule.
+- **Proactive detection via Hourly Cron**: Automatically checks namespace health, API polling metrics, and operational performance on a reliable hourly schedule.
 - **Alerts and Webhooks**: Triggers configurable webhooks to notify your team before problems impact users.
-- **Configurable Limits**: Set distinct thresholds for storage size, operation rates, and latency per namespace.
+- **Configurable Limits & Penalty Tracking**: Set distinct thresholds for storage size, operation rates, latency per namespace, and API penalty tracking.
+- **Audit Log Integration**: Correlate threshold breaches directly with your audit logs for rapid root-cause analysis.
 
 ## Tips and Best Practices
 

@@ -137,6 +137,12 @@ Audit logging provides comprehensive tracking of all operations performed in KV 
 - Timestamp
 - Action (create, update, delete)
 
+**Threshold Breach Detected:**
+- Threshold ID and condition
+- Current metric value vs threshold
+- Timestamp
+- State transition details
+
 ## Accessing Audit Logs
 
 ### Namespace Audit Log
@@ -444,6 +450,8 @@ Standard operation type values:
 - `threshold_create` - Threshold created
 - `threshold_update` - Threshold updated
 - `threshold_delete` - Threshold deleted
+- `threshold_breached` - Threshold breach detected
+- `threshold_resolved` - Threshold condition resolved
 
 ## API Reference
 

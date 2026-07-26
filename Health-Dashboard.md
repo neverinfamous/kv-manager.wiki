@@ -1,6 +1,6 @@
 # Health Dashboard
 
-Gain instant visibility into your KV Manager's operational health. The Health Dashboard empowers you to quickly detect potential issues, monitor system vitals, and ensure peak performance at a glance.
+The Health Dashboard provides an overview of your KV Manager's operational health, displaying potential issues and system metrics.
 
 ## Accessing the Health Dashboard
 
@@ -48,7 +48,7 @@ Red banner appears when jobs have failed in the last 24 hours. Lists recent fail
 - Completion timestamp
 
 ### Threshold Breaches
-The dashboard provides **proactive, automated insights** into your system's health. If any namespace exceeds its configured limits for storage, latency, or operation rates, a red alert banner will display the active threshold breaches.
+If any namespace exceeds its configured limits for storage, latency, or operation rates, a red alert banner will display the active threshold breaches. These are evaluated by an hourly cron job that polls Cloudflare Analytics.
 
 ### Low Metadata Coverage
 Yellow warning for namespaces with few or no tracked keys. Encourages adding D1 metadata for search and tagging features.

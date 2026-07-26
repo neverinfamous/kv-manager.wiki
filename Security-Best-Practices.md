@@ -299,7 +299,7 @@ Include:
 - Database size growth
 
 **Scheduled Threshold Monitoring:**
-Configure background cron jobs to monitor thresholds automatically. Proactively detect abnormal error rates, unusual operation volumes, or unexpected data growth by tying threshold breaches directly to your incident response webhooks.
+Secure your deployment with our proactive threat detection capabilities. Configure hourly background cron jobs to monitor thresholds automatically. Proactively detect abnormal error rates, unusual operation volumes, unexpected data growth, and security anomalies by tying threshold breaches directly to your incident response webhooks and comprehensive Audit Log integration.
 
 **Set up alerts:**
 ```yaml

@@ -528,7 +528,7 @@ GET /api/jobs/:jobId/events
 
 ### Actively Supported
 
-- **Webhook callbacks** - Webhooks are now actively supported for background jobs and scheduled threshold monitoring alerts.
+- **Webhook callbacks** - Webhooks are now actively supported for background jobs and scheduled threshold monitoring alerts. These threshold monitoring events are tracked via the Audit Log to maintain a distinct separation from user-initiated job history.
 
 ### Why Not Now
 

@@ -45,7 +45,7 @@ bindings = [
 ]
 
 [triggers]
-crons = ["0 * * * *"]
+crons = ["0 * * * *"] # Essential for Scheduled Threshold Monitoring via Cloudflare Analytics API
 
 [[migrations]]
 tag = "v1"

@@ -64,10 +64,14 @@ Select a specific namespace or choose "All Namespaces" for account-wide metrics.
 
 ## Scheduled Threshold Monitoring
 
-KV Manager facilitates a transition from **passive observation to proactive system management**. You can configure automated, scheduled checks that monitor metrics against your defined limits. 
+KV Manager facilitates a transition from passive observation to proactive system management. You can configure automated, scheduled checks that monitor metrics against your defined limits.
 
-- Configure thresholds directly in the UI for storage bytes, operation rates, and P99 latency.
-- Trigger webhook alerts automatically when limits are exceeded, ensuring you never miss a critical performance degradation.
+- **Execution Schedule:** Runs automatically on an hourly cron trigger.
+- **Data Source:** Powered by the Cloudflare GraphQL Analytics API.
+- **Usage Penalty:** Note that scheduled monitoring queries incur regular Analytics API usage.
+- **Configuration:** Configure thresholds directly in the UI for storage bytes, operation rates, and P99 latency.
+- **Alerts:** Trigger webhook alerts automatically when limits are exceeded.
+- **Audit Logging:** All threshold breaches and monitoring events are recorded in the Audit Log.
 
 See the Namespace configuration for how to link this to your monitoring workflows.
 

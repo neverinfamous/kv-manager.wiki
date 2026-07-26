@@ -1,6 +1,6 @@
 # Installation
 
-This guide delivers a streamlined, step-by-step setup to launch KV Manager for local development, accelerating your workflow instantly.
+This guide provides step-by-step setup instructions for launching KV Manager for local development.
 
 ## Prerequisites
 
@@ -62,10 +62,10 @@ This creates the D1 database with the following tables:
 - `webhooks` - Webhook configurations
 - `namespace_colors` - UI color preferences for namespaces
 - `key_colors` - UI color preferences for keys
-- `monitoring_thresholds` - Alert thresholds
-- `monitoring_state` - Current alert states
+- **monitoring_thresholds** - Alert thresholds
+- **monitoring_state** - Current alert states
 
-These lay the foundation for enterprise-grade observability and proactive automated alerts.
+These tables store data for the application's monitoring and alert features.
 
 ### 5. (Optional) Create R2 Bucket
 
@@ -121,6 +121,9 @@ Open your browser to: **http://localhost:5173**
 - Frontend has hot module replacement (HMR)
 - Worker requires manual restart for some changes
 - D1 schema changes require re-running the initialization command
+
+### Scheduled Tasks
+In local development, you can manually trigger the scheduled cron endpoint by making a request to `http://localhost:8787/__scheduled`.
 
 ## Verifying Installation
 

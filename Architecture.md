@@ -25,7 +25,9 @@ KV Manager is built as a full-stack application deployed on Cloudflare's edge ne
        ├──── Cloudflare KV (Key-Value Storage)
        ├──── D1 Database (SQLite - Metadata)
        ├──── R2 Storage (Backups)
-       └──── Durable Objects (Orchestration)
+       ├──── Durable Objects (Orchestration)
+       └──── Scheduled Tasks (Cron Triggers)
+              └─ Polling Cloudflare Analytics GraphQL API
 ```
 
 ## Frontend Architecture
@@ -103,6 +105,10 @@ export default {
     
     // Add CORS headers
     return corsify(response);
+  },
+  async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+    // Process monitoring thresholds via Cloudflare Analytics GraphQL API
+    ctx.waitUntil(processCronTriggers(event, env));
   }
 }
 ```
@@ -169,7 +175,7 @@ worker/
 - `job_audit_events` - Job lifecycle events
 - `namespace_metadata` - Namespace stats
 - `monitoring_thresholds` - Alert thresholds
-- `monitoring_state` - Current alert states
+- `monitoring_state` - Current alert states (including a 15-point penalty mechanism for threshold breaches to prevent alert flapping)
 
 **Characteristics:**
 - Relational data

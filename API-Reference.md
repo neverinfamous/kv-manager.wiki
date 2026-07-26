@@ -662,7 +662,7 @@ GET /api/audit/:namespaceId?limit=100&offset=0&operation=create
 **Query Parameters:**
 - `limit` (optional) - Results per page (default: 100)
 - `offset` (optional) - Pagination offset (default: 0)
-- `operation` (optional) - Filter by operation type
+- `operation` (optional) - Filter by operation type (e.g., `create`, `update`, `delete`, `threshold_create`, `threshold_update`, `threshold_delete`, `threshold_breached`, `threshold_resolved`)
 
 **Response:**
 ```json
@@ -746,6 +746,8 @@ GET /api/backup/:namespaceId/:keyName/check
 ```
 
 ### Monitoring Thresholds
+
+**Note:** To prevent alert flapping, threshold breaches are subject to a 15-point penalty mechanism. Once a threshold is breached, the metric must recover past the threshold by 15 points (or 15%) before the state is considered resolved.
 
 #### List Thresholds
 

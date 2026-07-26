@@ -1,6 +1,6 @@
 # KV Manager Wiki
 
-Welcome to the **KV Manager** documentation! This wiki empowers you with comprehensive, easy-to-follow guides for seamless installation, scalable deployment, advanced usage, and rapid troubleshooting, unlocking the full potential of your KV management.
+Welcome to the **KV Manager** documentation! This wiki provides guides for installation, deployment, usage, and troubleshooting.
 
 ## 🎯 Quick Links
 
@@ -30,7 +30,7 @@ Welcome to the **KV Manager** documentation! This wiki empowers you with compreh
 - **[[Health Dashboard]]** - At-a-glance operational status and health score
 - **[[Audit Logging]]** - Operation history and compliance
 - **[[Webhooks]]** - Event-driven HTTP notifications
-- **[[Threshold Monitoring]]** - Scheduled checks and proactive alerts
+- **[[Threshold Monitoring]]** - Hourly metrics polling and audit log integration
 
 ### Technical Documentation
 
@@ -107,7 +107,7 @@ KV Manager is a modern, full-featured web application for managing Cloudflare Wo
 - **Dual Metadata** - KV Native (1024 bytes) + D1 Custom (unlimited)
 - **Advanced Search** - Cross-namespace search with tag filtering
 - **Bulk Operations** - Process thousands of keys efficiently
-- **Scheduled Threshold Monitoring** - Proactively monitor metrics and trigger alerts
+- **Scheduled Threshold Monitoring** - Hourly metrics polling and audit log integration
 - **R2 Backups** - Cloud-native backup and restore
 - **Job History** - Complete audit trail with event timelines
 - **Dark Mode** - System-aware theme support

@@ -72,7 +72,11 @@ Click on a namespace card to view detailed statistics:
 
 ### Threshold Monitoring
 
-You can configure automated alerts per namespace by setting limits on key metrics. When scheduled checks run, if the limits are breached, webhooks are triggered to notify your team. Configurable limits include:
+You can configure automated alerts per namespace by setting limits on key metrics. When scheduled checks run (executed via an hourly cron trigger), if the limits are breached, webhooks are triggered to notify your team and the event is recorded in the Audit Log. 
+
+> **Note:** These checks query the Cloudflare Analytics API and will incur standard API usage for those requests.
+
+Configurable limits include:
 - **Storage Bytes**: Maximum allowed storage size before an alert is fired.
 - **Operation Rate**: Threshold for read/write requests over a given period.
 - **P99 Latency**: Maximum acceptable latency for the 99th percentile of operations.

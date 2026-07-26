@@ -1,6 +1,6 @@
 # Configuration
 
-Configuration options for KV Manager in development and production environments.
+Master your KV Manager deployment with comprehensive configuration options. Tailor your environment for development or production with enterprise-grade security and precision.
 
 ## Environment Variables
 
@@ -53,6 +53,9 @@ bucket_name = "kv-manager-backups-dev"
 bindings = [
   { name = "BULK_JOB_ORCHESTRATOR", class_name = "BulkJobOrchestrator" }
 ]
+
+[triggers]
+crons = ['0 * * * *']
 ```
 
 ### Production (wrangler.toml)
@@ -83,6 +86,9 @@ bindings = [
 [[migrations]]
 tag = "v1"
 new_classes = ["BulkJobOrchestrator"]
+
+[triggers]
+crons = ['0 * * * *']
 
 routes = [
   { pattern = "kv.yourdomain.com/*", zone_name = "yourdomain.com" }

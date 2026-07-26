@@ -331,6 +331,10 @@ if (url.hostname === 'localhost') {
 - No credentials needed
 - Mock data returned (if no API_KEY)
 
+### Internal Cron Triggers
+
+Internal scheduled tasks (Cron Triggers) bypass standard Cloudflare Access JWT validation since they run securely within the Edge context and do not originate from external client requests. The `user` context for these operations is typically attributed to a system identifier.
+
 ### Testing with Real Auth
 
 To test authentication locally:
