@@ -136,19 +136,22 @@ wrangler secret put API_KEY
 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
 ```
 
-### CORS Configuration
+### CORS & Cross-Origin Protection
 
-**Restrict origins:**
+**Strict origin allowlist:**
 ```typescript
 // worker/utils/cors.ts
-// Configure origins dynamically via environment variables
-const allowedOrigins = env.ALLOWED_ORIGINS 
-  ? env.ALLOWED_ORIGINS.split(',')
-  : ['https://kv.yourdomain.com']; // Fallback
+// Same-origin (url.origin) is trusted by default.
+// Additional origins are parsed from the optional ALLOWED_ORIGINS secret:
+const configuredOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
 ```
 
+- Credentialed CORS headers (`Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials: true`) are **only** emitted for same-origin requests or origins explicitly listed in `ALLOWED_ORIGINS` (plus `localhost` / `127.0.0.1` strictly in unauthenticated local mock development).
+- Cross-origin state-changing API requests (`POST`, `PUT`, `PATCH`, `DELETE`) from untrusted origins are rejected with `403 Forbidden`.
+- Keep `workers_dev = false` and `preview_urls = false` in `wrangler.toml` when deploying on a custom domain, or ensure your Cloudflare Access policy explicitly covers every reachable Worker hostname.
+
 **Review regularly:**
-- Remove unused origins
+- Remove unused entries from `ALLOWED_ORIGINS`
 - Don't allow development URLs in production
 - Use specific subdomains
 
@@ -458,7 +461,8 @@ AND timestamp < datetime('now', '-1 year');
 - [ ] API token with minimum permissions
 - [ ] All secrets set via Wrangler secrets
 - [ ] HTTPS enforced
-- [ ] CORS origins restricted
+- [ ] `workers_dev = false` and `preview_urls = false` set when using a custom domain (or all hostnames covered by Cloudflare Access)
+- [ ] CORS origins restricted (`ALLOWED_ORIGINS` configured only for trusted cross-origin frontends)
 - [ ] Custom domain with valid SSL
 
 ### Ongoing

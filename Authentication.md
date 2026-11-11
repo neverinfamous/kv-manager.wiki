@@ -229,6 +229,10 @@ wrangler secret put TEAM_DOMAIN
 # Your Access Application AUD tag
 wrangler secret put POLICY_AUD
 # Enter: abc123def456ghi789jkl012mno345pqr678stu901vwx234yz5
+
+# Optional: Additional trusted origins for credentialed CORS (same-origin is allowed by default)
+# wrangler secret put ALLOWED_ORIGINS
+# Enter: https://kv.yourdomain.com,https://admin.yourdomain.com
 ```
 
 ### Updating wrangler.toml
@@ -237,14 +241,17 @@ wrangler secret put POLICY_AUD
 name = "kv-manager"
 main = "worker/index.ts"
 compatibility_date = "<YYYY-MM-DD>"
+workers_dev = false
+preview_urls = false
 
 # Your secrets are set via 'wrangler secret put'
 # Don't put them in wrangler.toml!
 
-# Optional: Custom domain
-routes = [
-  { pattern = "kv.yourdomain.com/*", zone_name = "yourdomain.com" }
-]
+# Custom domain (ensure Cloudflare Access covers every reachable Worker hostname)
+[[routes]]
+pattern = "kv.yourdomain.com"
+custom_domain = true
+zone_name = "yourdomain.com"
 ```
 
 ## JWT Validation in Worker
@@ -252,49 +259,17 @@ routes = [
 ### Validation Process
 
 ```typescript
-async function validateAuth(request: Request, env: Env) {
-  // 1. Skip for localhost
-  const url = new URL(request.url);
-  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
-    return { email: 'dev@localhost', isLocal: true };
+// Local mock development is strictly restricted to localhost/127.0.0.1 request URLs
+// when NO production credentials (ACCOUNT_ID, API_KEY) or Access settings (TEAM_DOMAIN, POLICY_AUD) exist.
+const isLocalDev = isLocalDevEnvironment(request, env);
+
+if (isLocalDev) {
+  userEmail = 'dev@localhost';
+} else {
+  userEmail = await validateAccessJWT(request, env);
+  if (!userEmail) {
+    return new Response('Unauthorized', { status: 401, headers: corsHeaders });
   }
-  
-  // 2. Extract JWT from header
-  const jwt = request.headers.get('cf-access-jwt-assertion');
-  if (!jwt) {
-    throw new Error('No JWT token provided');
-  }
-  
-  // 3. Fetch Cloudflare's public keys
-  const certsUrl = `${env.TEAM_DOMAIN}/cdn-cgi/access/certs`;
-  const certsResponse = await fetch(certsUrl);
-  const certs = await certsResponse.json();
-  
-  // 4. Verify JWT signature
-  const isValid = await verifyJWT(jwt, certs, env.POLICY_AUD);
-  if (!isValid) {
-    throw new Error('Invalid JWT token');
-  }
-  
-  // 5. Decode and extract email
-  const payload = decodeJWT(jwt);
-  
-  // 6. Verify AUD claim
-  if (!payload.aud.includes(env.POLICY_AUD)) {
-    throw new Error('Invalid audience');
-  }
-  
-  // 7. Verify not expired
-  if (payload.exp < Date.now() / 1000) {
-    throw new Error('Token expired');
-  }
-  
-  return {
-    email: payload.email,
-    aud: payload.aud,
-    iat: payload.iat,
-    exp: payload.exp
-  };
 }
 ```
 
@@ -318,18 +293,22 @@ async function createKey(request: Request, env: Env, user: User) {
 
 ### Bypassing Authentication
 
-For localhost, authentication is automatically bypassed:
+During local mock development (when the canonical request URL targets `localhost` or `127.0.0.1` **and** no production credentials or Cloudflare Access settings are configured), authentication is automatically bypassed:
 
 ```typescript
-if (url.hostname === 'localhost') {
-  return { email: 'dev@localhost' };
+// worker/utils/cors.ts
+export function isLocalDevEnvironment(request: Request, env: Env): boolean {
+  const isLocalhost = isLocalDevelopment(request);
+  const hasProductionCredentials = Boolean(env.ACCOUNT_ID && env.API_KEY);
+  const hasAccessConfig = Boolean(env.TEAM_DOMAIN && env.POLICY_AUD);
+  return isLocalhost && !hasProductionCredentials && !hasAccessConfig;
 }
 ```
 
-**No setup required:**
-- Works out of the box
-- No credentials needed
-- Mock data returned (if no API_KEY)
+**Important security invariants:**
+- Determined solely from the canonical request URL hostname (`localhost` / `127.0.0.1`), never from client-supplied headers such as `Origin`
+- Whenever production credentials (`ACCOUNT_ID`, `API_KEY`) or Access configuration (`TEAM_DOMAIN`, `POLICY_AUD`) are present, JWT validation is strictly enforced regardless of hostname or headers
+- Works out of the box with mock data when no secrets are configured
 
 ### Internal Cron Triggers
 

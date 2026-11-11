@@ -104,9 +104,9 @@ Open your browser to: **http://localhost:5173**
 ## Local Development Notes
 
 ### Authentication
-- Authentication is **bypassed** for localhost requests
-- No Cloudflare credentials required
-- Console will show: `[Auth] Localhost detected, skipping JWT validation`
+- Authentication is **bypassed** strictly in local mock development (`localhost` / `127.0.0.1` when no `ACCOUNT_ID`/`API_KEY` or `TEAM_DOMAIN`/`POLICY_AUD` secrets are configured)
+- No Cloudflare credentials required for UI testing
+- Console will show: `[INFO] [auth] [AUTH_CHECK_AUTH] Local development detected, skipping JWT validation`
 
 ### Mock Data
 - When no `ACCOUNT_ID` and `API_KEY` are set, mock namespaces and keys are returned

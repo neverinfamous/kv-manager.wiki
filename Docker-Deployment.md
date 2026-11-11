@@ -50,11 +50,12 @@ Access at: http://localhost:8787
 
 ### Optional Variables
 
-| Variable    | Description      | Default      |
-| ----------- | ---------------- | ------------ |
-| `PORT`      | Application port | `8787`       |
-| `NODE_ENV`  | Node environment | `production` |
-| `LOG_LEVEL` | Logging level    | `info`       |
+| Variable          | Description                                                        | Default           |
+| ----------------- | ------------------------------------------------------------------ | ----------------- |
+| `ALLOWED_ORIGINS` | Comma-separated list of additional trusted origins for CORS / CSRF | Same-origin only  |
+| `PORT`            | Application port                                                   | `8787`            |
+| `NODE_ENV`        | Node environment                                                   | `production`      |
+| `LOG_LEVEL`       | Logging level                                                      | `info`            |
 
 ## Setup D1 Database
 

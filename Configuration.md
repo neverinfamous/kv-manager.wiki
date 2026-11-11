@@ -24,6 +24,7 @@ Production configuration uses Wrangler secrets for sensitive data:
 | `API_KEY` | Cloudflare API Token | Yes |
 | `TEAM_DOMAIN` | Cloudflare Access team domain | Yes |
 | `POLICY_AUD` | Cloudflare Access AUD tag | Yes |
+| `ALLOWED_ORIGINS` | Comma-separated list of additional trusted origins for credentialed CORS (same-origin allowed by default) | No |
 
 Set secrets with:
 
@@ -63,37 +64,51 @@ crons = ['0 * * * *']
 ```toml
 name = "kv-manager"
 main = "worker/index.ts"
-compatibility_date = "2024-11-01"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+preview_urls = false
 
 [build]
 command = "npm run build"
-cwd = "./"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
 
 [[d1_databases]]
-binding = "DB"
+binding = "METADATA"
 database_name = "kv-manager-metadata"
 database_id = "YOUR_DATABASE_ID"  # From wrangler d1 create
 
 [[r2_buckets]]
-binding = "R2_BUCKET"
+binding = "BACKUP_BUCKET"
 bucket_name = "kv-manager-backups"
 
-[durable_objects]
-bindings = [
-  { name = "BULK_JOB_ORCHESTRATOR", class_name = "BulkJobOrchestrator" }
-]
+[[durable_objects.bindings]]
+name = "BULK_OPERATION_DO"
+class_name = "BulkOperationDO"
+script_name = "kv-manager"
+
+[[durable_objects.bindings]]
+name = "IMPORT_EXPORT_DO"
+class_name = "ImportExportDO"
+script_name = "kv-manager"
 
 [[migrations]]
 tag = "v1"
-new_classes = ["BulkJobOrchestrator"]
+new_classes = ["BulkOperationDO", "ImportExportDO"]
 
 [triggers]
 crons = ['0 * * * *']
 
-routes = [
-  { pattern = "kv.yourdomain.com/*", zone_name = "yourdomain.com" }
-]
+[[routes]]
+pattern = "kv.yourdomain.com"
+custom_domain = true
+zone_name = "yourdomain.com"
 ```
+
+> **Security Note:** Keep `workers_dev = false` and `preview_urls = false` when using a custom domain. If you enable either setting, ensure your Cloudflare Access application policy explicitly covers those `*.workers.dev` and preview hostnames.
 
 ## Cloudflare Access Configuration
 
@@ -146,24 +161,18 @@ routes = [
 
 Update Cloudflare Access application to use custom domain.
 
-## CORS Configuration
+## CORS & Cross-Origin Protection
 
-CORS is configured in `worker/utils/cors.ts`:
+CORS and state-changing request validation are handled in `worker/utils/cors.ts`:
 
-**Development:**
-```typescript
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:3000'
-];
-```
-
-**Production:**
-```typescript
-const allowedOrigins = [
-  'https://kv.yourdomain.com'
-];
-```
+- **Production (Default):** Same-origin requests (`origin === url.origin`) are automatically trusted. Credentialed CORS headers (`Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials: true`) are only emitted for same-origin requests or origins explicitly listed in `ALLOWED_ORIGINS`.
+- **Additional Trusted Origins (`ALLOWED_ORIGINS`):** Configure a comma-separated list of origins via Wrangler secret if your frontend is hosted on a separate domain:
+  ```bash
+  wrangler secret put ALLOWED_ORIGINS
+  # Example: https://kv.yourdomain.com,https://admin.yourdomain.com
+  ```
+- **Local Mock Development:** When running on `localhost` / `127.0.0.1` without production credentials or Access configuration, `http://localhost:*` and `http://127.0.0.1:*` origins (such as Vite on `http://localhost:5173`) are automatically allowed.
+- **State-Changing Request Protection:** Cross-origin `POST`, `PUT`, `PATCH`, and `DELETE` requests to `/api/*` from untrusted origins are rejected with `403 Forbidden`.
 
 ## Next Steps
 

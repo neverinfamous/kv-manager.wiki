@@ -416,22 +416,22 @@ DELETE /api/keys/:ns/:key        # Delete
 }
 ```
 
-### CORS Configuration
+### CORS & Cross-Origin Protection
 
 ```typescript
-const allowedOrigins = [
-  'http://localhost:5173',  // Development
-  'https://kv.yourdomain.com'  // Production
-];
-
-function corsHeaders(origin: string) {
+// worker/utils/cors.ts
+// Credentialed CORS headers are only emitted for same-origin requests,
+// origins explicitly configured in ALLOWED_ORIGINS, or localhost in local mock dev:
+if (origin !== '' && isAllowedOrigin(origin, url, isLocalDev, env.ALLOWED_ORIGINS)) {
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, cf-access-jwt-assertion',
-    'Access-Control-Max-Age': '86400'
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS, PATCH',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, cf-access-jwt-assertion',
+    'Access-Control-Allow-Credentials': 'true',
+    Vary: 'Origin'
   };
 }
+return { Vary: 'Origin' };
 ```
 
 ## Deployment

@@ -24,32 +24,43 @@ Edit `wrangler.toml` with your settings:
 ```toml
 name = "kv-manager"
 main = "worker/index.ts"
-compatibility_date = "YYYY-MM-DD"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false  # Keep false when using a custom domain, or cover *.workers.dev with Cloudflare Access
+preview_urls = false # Keep false unless preview URLs are also covered by Cloudflare Access
 
 [build]
 command = "npm run build"
-cwd = "./"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
 
 [[d1_databases]]
-binding = "DB"
+binding = "METADATA"
 database_name = "kv-manager-metadata"
 database_id = "YOUR_DATABASE_ID"  # Replace after creating D1 database
 
 [[r2_buckets]]
-binding = "R2_BUCKET"
+binding = "BACKUP_BUCKET"
 bucket_name = "kv-manager-backups"  # Optional: for R2 backup features
 
-[durable_objects]
-bindings = [
-  { name = "BULK_JOB_ORCHESTRATOR", class_name = "BulkJobOrchestrator" }
-]
+[[durable_objects.bindings]]
+name = "BULK_OPERATION_DO"
+class_name = "BulkOperationDO"
+script_name = "kv-manager"
+
+[[durable_objects.bindings]]
+name = "IMPORT_EXPORT_DO"
+class_name = "ImportExportDO"
+script_name = "kv-manager"
 
 [triggers]
 crons = ["0 * * * *"] # Essential for Scheduled Threshold Monitoring via Cloudflare Analytics API
 
 [[migrations]]
 tag = "v1"
-new_classes = ["BulkJobOrchestrator"]
+new_classes = ["BulkOperationDO", "ImportExportDO"]
 ```
 
 ### 2. Login to Wrangler
@@ -136,6 +147,13 @@ wrangler secret put TEAM_DOMAIN
 ```bash
 wrangler secret put POLICY_AUD
 # Enter your Cloudflare Access Application AUD tag
+```
+
+#### Allowed Origins (Optional)
+```bash
+# Same-origin requests are allowed by default. Set only if serving a separate frontend origin:
+wrangler secret put ALLOWED_ORIGINS
+# Enter comma-separated origins, e.g.: https://kv.yourdomain.com,https://admin.yourdomain.com
 ```
 
 ### 7. Build the Application
